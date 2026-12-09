@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfighter: Operation Eclipse</title>
+<link rel="stylesheet" href="starfighter.css">
+<script defer src="../js/touch-controls.js"></script>
+<script defer src="starfighter-engine.js"></script>
+<script defer src="starfighter-audio.js"></script>
+<script defer src="starfighter.js"></script>
+</head>
+<body>
+<main class="game">
+<header class="masthead">
+    <div><p class="eyebrow">BOND &amp; POLLARD // ARCADE PROJECTS</p><h1>STARFIGHTER <span>OPERATION ECLIPSE</span></h1></div>
+    <span class="version">COMBAT PROTOTYPE · V0.1</span>
+</header>
+<section class="cockpit" aria-label="Starfighter cockpit">
+    <div class="mission-bar">
+        <div><span class="eyebrow">SCORE</span><strong id="score">000000</strong></div>
+        <div class="objective"><span class="eyebrow">MISSION 01 / COMBAT</span><strong>ELIMINATE HOSTILES <span id="kills">0 / 10</span></strong></div>
+        <div class="mission-time"><span class="eyebrow">FLIGHT TIME</span><strong id="elapsed">00:00</strong></div>
+    </div>
+    <div class="viewport">
+        <canvas id="view" width="960" height="450" aria-label="Space combat view with targeting sight and enemy fighter"></canvas>
+        <div id="warning" class="warning" hidden></div>
+        <div id="overlay" class="overlay">
+            <div class="briefing">
+                <p class="eyebrow" id="overlay-label">MISSION BRIEFING</p>
+                <h2 id="overlay-title">Operation Eclipse</h2>
+                <p id="overlay-text">Eliminate ten interceptors. Watch your laser temperature, evade incoming fire and conserve fuel.</p>
+                <button id="start" class="primary" type="button">Launch combat</button>
+            </div>
+        </div>
+    </div>
+    <div class="instruments" aria-label="Flight instruments">
+        <section class="instrument" id="laser-panel"><h2><b>L</b> LASER <small>THERMAL</small></h2><div class="dial" id="laser-dial"></div><div class="instrument-status" id="laser-status">READY</div></section>
+        <section class="instrument" id="shield-panel"><h2><b>S</b> SHIELDS <small>DEFENCE</small></h2><div class="dial" id="shield-dial"></div><div class="instrument-status" id="shield-status">ACTIVE</div></section>
+        <section class="instrument" id="energy-panel"><h2><b>E</b> ENERGY <small>FUEL</small></h2><div class="dial" id="energy-dial"></div><div class="instrument-status" id="energy-status">RESERVES NORMAL</div></section>
+    </div>
+    <div class="command-bar"><span id="status" role="status">SYSTEMS READY</span><div class="commands"><button id="pause" type="button" disabled>Pause</button><button id="sound" type="button" aria-pressed="true">Sound: On</button><button id="restart" type="button" disabled>Restart</button></div></div>
+</section>
+<section id="touch" class="touch" aria-label="Touch controls">
+    <div class="pad" aria-label="Steering">
+        <button data-input="up left" aria-label="Up left">↖</button><button data-input="up" aria-label="Up">↑</button><button data-input="up right" aria-label="Up right">↗</button>
+        <button data-input="left" aria-label="Left">←</button><span class="pad-centre">NAV</span><button data-input="right" aria-label="Right">→</button>
+        <button data-input="down left" aria-label="Down left">↙</button><button data-input="down" aria-label="Down">↓</button><button data-input="down right" aria-label="Down right">↘</button>
+    </div>
+    <p class="touch-hint">STEER<br>AND FIRE</p>
+    <button class="fire" data-input="fire" aria-label="Fire laser">FIRE</button>
+</section>
+<details class="help"><summary>Flight manual / controls</summary><p>Arrow keys or WASD steer the sight; hold Space to fire. P pauses. On touch screens use the directional pad and FIRE together. Align the sight with a fighter and hit it twice. When incoming fire is indicated, move away from the red warning circle before the shot arrives. At maximum laser heat, firing locks until the temperature falls to 50%. The final hit after shields reach zero destroys your craft. Fuel lasts 15 minutes of active combat.</p><p>Version 0.1 is a standalone ten-enemy combat prototype. Launch travel, hyperspace, trench navigation and docking are planned for later releases.</p></details>
+<footer>Dedicated to Alan and Pamela Bond · Inspired by Ian Bond's 1986 Acorn Electron game · <a href="https://github.com/bondandpollard/star-wars">Original restoration</a></footer>
+</main>
+</body>
+</html>
