@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const E=require('../web/starfighter-engine.js');
+const E=require('../web/js/starfighter-engine.js');
 const T=E.TRENCH;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
 // A settled pulse integrates the same commanded angle/distance as before.

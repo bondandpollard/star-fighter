@@ -1,8 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {RULES:R,createGame,start,advance,locked,drainEvents}=require('../web/starfighter-engine.js');
-const G=require('../js/graphics-3d.js');
-const E=require('../web/starfighter-engine.js');
+const {RULES:R,createGame,start,advance,locked,drainEvents}=require('../web/js/starfighter-engine.js');
+const G=require('../web/js/graphics-3d.js');
+const E=require('../web/js/starfighter-engine.js');
 const near=(a,b,epsilon=1e-6)=>assert.ok(Math.abs(a-b)<epsilon,`${a} != ${b}`);
 // A settled pulse integrates the same commanded angle/distance as before.
 // Very short inputs have a triangular rate response rather than a plateau.

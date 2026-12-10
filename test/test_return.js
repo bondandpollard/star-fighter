@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const E=require('../web/starfighter-engine.js');
-const G=require('../js/graphics-3d.js');
+const E=require('../web/js/starfighter-engine.js');
+const G=require('../web/js/graphics-3d.js');
 const {RULES:R,STAGES:T}=E;
 const practice=phase=>E.startTest(E.createGame(()=>.5),phase);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);

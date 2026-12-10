@@ -1,8 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const E=require('../web/starfighter-engine.js');
-const G=require('../js/graphics-3d.js');
-const Ships=require('../js/enemy-ships.js');
+const E=require('../web/js/starfighter-engine.js');
+const G=require('../web/js/graphics-3d.js');
+const Ships=require('../web/js/enemy-ships.js');
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
 const climb=()=>E.startTest(E.createGame(()=>.5),'climb');
 test('three different enemy models alternate deterministically across both waves',()=>{

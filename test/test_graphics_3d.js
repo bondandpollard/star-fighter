@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const G = require('../js/graphics-3d.js');
+const G = require('../web/js/graphics-3d.js');
 const near = (a,b) => assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const vector = (a,b) => a.forEach((n,i)=>near(n,b[i]));
 

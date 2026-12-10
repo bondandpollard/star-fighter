@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const E=require('../web/starfighter-engine.js');
+const E=require('../web/js/starfighter-engine.js');
 const {THROTTLE:T,FLIGHT:F,RULES:R}=E;
 const near=(a,b,epsilon=1e-7)=>assert.ok(Math.abs(a-b)<epsilon,`${a} != ${b}`);
 const stage=(name='combat')=>E.startTest(E.createGame(()=>.5),name);

@@ -1,7 +1,7 @@
 /* Difficulty profiles change arcade endurance, not controls or objectives. */
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const E=require('../web/starfighter-engine.js');
+const E=require('../web/js/starfighter-engine.js');
 const R=E.RULES;
 function combat(level){const s=E.createGame(()=>.5);E.startMission(s,level);E.advance(s,{},8);assert.equal(s.phase,'combat');return s;}
 for(const level of Object.keys(E.DIFFICULTY)){
