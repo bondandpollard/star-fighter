@@ -2,6 +2,12 @@
 
 A retro-inspired arcade space combat game by Ian Bond, developed with AI-assisted software engineering. Based on the ideas behind his [1986 Acorn Electron Star Wars game](https://github.com/bondandpollard/star-wars), but developed independently as a new game with a modern, interactive cockpit.
 
+## Play Online
+
+**[Play Starfighter: Operation Eclipse](https://bondandpollard.github.io/star-fighter/web/)**
+
+The game runs directly in your web browser via GitHub Pages. No installation is required.
+
 **Dedicated to Alan and Pamela Bond**, who gave Ian an Acorn Electron for Christmas in 1983 and inspired his lifelong interest in computing.
 
 ## Operation Eclipse — mission briefing
