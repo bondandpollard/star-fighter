@@ -4,7 +4,7 @@
  * Camera and target geometry use the pure graphics mathematics module. */
 (function (root) {
     'use strict';
-    const G=typeof module!=='undefined' && module.exports ? require('../js/graphics-3d.js') : root.StarfighterGraphics;
+    const G=typeof module!=='undefined' && module.exports ? require('./graphics-3d.js') : root.StarfighterGraphics;
     const RULES = Object.freeze({
         width: 960, height: 450, minX: 90, maxX: 870, minY: 58, maxY: 392,
         turnRate: 0.72, rollRate: 1.15, focal: 480, hitRadius: 31, enemyHealth: 2, enemyCount: 10, returnCount: 5,

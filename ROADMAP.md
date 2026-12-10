@@ -22,6 +22,15 @@ Develop incrementally: design, implement, test, review and accept each milestone
 
 Future balancing adjustments are outside the v1.0 scope. Future ideas include fuel scooping, additional missions, spacecraft variants and expanded flight mechanics. A separate wireframe-3d learning repository will explore the graphics mathematics from first principles; avoid introducing an unnecessary graphics framework into this game.
 
+## Post-release directory refactoring
+
+- [x] Consolidate production JavaScript in `web/js/` and CSS in `web/css/`; retain `web/index.html`.
+- [x] Move automated tests to `tests/` and update dependencies and documentation.
+- [x] All 133 regression tests pass before and after refactoring.
+- [ ] Repeat Windows browser acceptance testing and verify the published GitHub Pages application.
+
+The milestone checklists below are retained as development history; the temporary practice URL in the v0.5 checklist is no longer supported by the public v1.0 game.
+
 ## v0.1 acceptance checklist
 
 - [x] Combat engine, sound and shared touch-input regression tests pass in development environment (30 tests).

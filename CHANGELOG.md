@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — directory refactoring
+
+- Move all browser JavaScript into `web/js/` and the stylesheet into `web/css/`; keep `web/index.html` unchanged as the entry point.
+- Rename `test/` to `tests/` and update HTML, module, regression test and documentation references.
+- No gameplay changes; all 133 regression tests pass before and after the refactoring.
+
 ## 1.0.0 — 2026-12-10
 
 - Complete launch-to-landing arcade mission; three difficulty profiles, three enemy designs, open trench, interactive climb and rotating-station docking.

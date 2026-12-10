@@ -16,7 +16,7 @@ This is **v1.0 — the complete Operation Eclipse mission**. The entire mission 
 
 ## Getting started
 
-Extract the complete repository or clone the repository. Open `web/index.html` in a modern browser and select **Launch mission**. No installation, local web server, external graphics library or audio files are required. Keep the directory structure intact. Node.js is only required to run the automated tests.
+Extract the complete repository or clone the repository. Open `web/index.html` in a modern browser and select **Launch mission**. No installation, local web server, external graphics library or audio files are required. Keep the directory structure intact. The `web/` directory is self-contained, with stylesheets in `web/css/` and all production JavaScript in `web/js/`. Node.js is only required to run the automated tests.
 
 You can fly using a keyboard on a computer or the on-screen controls on a phone or tablet. Sound starts after you launch the mission; use **Sound: On/Off** to mute or restore it. Press P or select Pause whenever you need to interrupt a flight. The game also pauses when the browser loses focus. The flight clock, fuel consumption and laser cooling stop while paused.
 
@@ -94,38 +94,38 @@ Only after landing does the **Mission accomplished** debrief appear, showing you
 
 ## Architecture
 
-All graphics are generated from code. The cockpit uses HTML/CSS, SVG instrument dials and Canvas artwork. The engine depends on the pure `js/graphics-3d.js` mathematics module but has no DOM, audio or renderer dependencies. Three orthonormal basis vectors describe the camera orientation. Each input step rotates the camera about its local axes and re-orthogonalises the basis to avoid numerical drift. World coordinates are transformed into camera coordinates using dot products, then projected through a perspective camera (focal length 480 logical pixels). The sight remains at (480, 225). Target acquisition uses the same projected centre as the renderer and the existing 31-pixel acquisition radius. Rear-facing points are rejected. Each enemy has a fixed world-relative patrol frame established when it spawns; new enemies spawn in front of the player's current heading. Model depth variation is a perspective effect, not a physical pursuit simulation. The 3D starfield translates opposite the local forward direction and recycles stars within a bounded volume; pause stops motion and fuel consumption. Face-depth sorting and near-plane rejection remain deliberately simple; general polygon clipping and hidden-line removal are deferred. The separate `starfighter-scenes.js` renderer draws the polygonal launch tunnel, perspective-projected station mesh, open trench and obstacle course and destruction effect, receding enemy station and rotating friendly station; the starfield accelerates into streaks during hyperspace. The engine owns the phase transitions and clocks. Trench movement is a bank-relative two-dimensional translation; the renderer projects shared obstacle geometry using the same roll basis. Course progress integrates actual speed independently of the fuel clock. The Eclipse structure is drawn procedurally; its displayed arcade marker and alignment check share the same radius. The climb uses an independent pitch gauge and camera basis, with near-plane polygon clipping for the receding trench. Its visual course progress and lift accumulate continuously using actual arcade speed and the midpoint pitch of each simulation step. The three enemy meshes live in a renderer-independent artwork module, selected in a repeating order by cumulative kill count without changing the combat engine. It is a cinematic arcade transition rather than a physical flight model. Docking uses bank-relative planar translation, a speed-dependent closing range and a shared station pose. Position is checked in the rotating bay frame; roll error is measured modulo a half-turn because the opening is rectangular. All three checks (position, roll and speed) must pass at entry. A scripted corridor sequence then completes the landing. The legacy yaw input remains available to the engine regression harness but is not exposed by the game controls. Audio adds launch and station detection to the existing hyperspace effect; shared touch input and graphics mathematics are unchanged. No graphics library is used. The engine retains its original combat-only `start()` entry point for regression tests, while the browser calls `startMission()`.
+All graphics are generated from code. The cockpit uses HTML/CSS, SVG instrument dials and Canvas artwork. The engine depends on the pure `web/js/graphics-3d.js` mathematics module but has no DOM, audio or renderer dependencies. Three orthonormal basis vectors describe the camera orientation. Each input step rotates the camera about its local axes and re-orthogonalises the basis to avoid numerical drift. World coordinates are transformed into camera coordinates using dot products, then projected through a perspective camera (focal length 480 logical pixels). The sight remains at (480, 225). Target acquisition uses the same projected centre as the renderer and the existing 31-pixel acquisition radius. Rear-facing points are rejected. Each enemy has a fixed world-relative patrol frame established when it spawns; new enemies spawn in front of the player's current heading. Model depth variation is a perspective effect, not a physical pursuit simulation. The 3D starfield translates opposite the local forward direction and recycles stars within a bounded volume; pause stops motion and fuel consumption. Face-depth sorting and near-plane rejection remain deliberately simple; general polygon clipping and hidden-line removal are deferred. The separate `web/js/starfighter-scenes.js` renderer draws the polygonal launch tunnel, perspective-projected station mesh, open trench and obstacle course and destruction effect, receding enemy station and rotating friendly station; the starfield accelerates into streaks during hyperspace. The engine owns the phase transitions and clocks. Trench movement is a bank-relative two-dimensional translation; the renderer projects shared obstacle geometry using the same roll basis. Course progress integrates actual speed independently of the fuel clock. The Eclipse structure is drawn procedurally; its displayed arcade marker and alignment check share the same radius. The climb uses an independent pitch gauge and camera basis, with near-plane polygon clipping for the receding trench. Its visual course progress and lift accumulate continuously using actual arcade speed and the midpoint pitch of each simulation step. The three enemy meshes live in a renderer-independent artwork module, selected in a repeating order by cumulative kill count without changing the combat engine. It is a cinematic arcade transition rather than a physical flight model. Docking uses bank-relative planar translation, a speed-dependent closing range and a shared station pose. Position is checked in the rotating bay frame; roll error is measured modulo a half-turn because the opening is rectangular. All three checks (position, roll and speed) must pass at entry. A scripted corridor sequence then completes the landing. The legacy yaw input remains available to the engine regression harness but is not exposed by the game controls. Audio adds launch and station detection to the existing hyperspace effect; shared touch input and graphics mathematics are unchanged. No graphics library is used. The engine retains its original combat-only `start()` entry point for regression tests, while the browser calls `startMission()`.
 
 ### Flight dynamics
 
 The engine stores normalised thrust, yaw, pitch and roll rates in `s.controls`. A linear slew-rate limiter integrates the transition from the old rate to the demanded rate over each simulation step, including any time spent at the requested rate. Steering takes 0.12 seconds to reach full rate from rest, with the same damping interval on release. Thrust takes 0.20 seconds to reach full demand. Positive thrust adds up to 0.50 nominal-speed units per second and braking subtracts up to 0.75. Speed is bounded at 0.65–1.35. Reversing the drive passes through zero before applying the opposite demand. The engine advances in substeps of at most 1/60 second. The camera uses integrated local-axis angles; bank-relative trench and docking movement use the integrated pitch rate and midpoint bank. Phase transitions and docking retries clear residual control rates while retaining actual speed. Restart restores nominal speed and neutral controls. These values are configurable engine constants. There is no independent three-dimensional inertial velocity vector, and enemy patrol geometry, scripted travel and mission scoring remain unchanged. Fuel consumption is time-based; endurance depends on the chosen difficulty.
 
 ```text
-js/touch-controls.js          Shared pointer-input component
-js/graphics-3d.js             Rotation, camera basis, stars and mesh projection
-js/enemy-ships.js             Three procedural enemy spacecraft meshes
-web/index.html                Browser entry point
-web/starfighter.css           Responsive cockpit and touch layout
-web/starfighter-engine.js     Combat state, camera, timing and rules
-web/starfighter-audio.js      Synthesised audio effects
-web/starfighter-scenes.js     Procedural launch and station approach artwork
-web/starfighter.js            Canvas rendering, live SVG gauges and input
-test/test_starfighter.js       Combat engine regression tests
-test/test_starfighter_audio.js Audio regression tests
-test/test_touch_controls.js   Shared pointer regression tests
-test/test_graphics_3d.js       Graphics mathematics regression tests
-test/test_mission.js           Mission sequencing and state regression tests
-test/test_trench.js            Trench flight, obstacles, missile animation state and development mode tests
-test/test_return.js            Escape, return combat, station approach and resource continuity tests
-test/test_eclipse.js           Eclipse practice entry, climb controls, failure and reset tests
-test/test_docking.js           Docking geometry, flight controls, retries, landing and restart tests
-test/test_flight_dynamics.js   Thrust, braking, steering response and transition tests
-test/test_balance.js           Difficulty profiles, damage, endurance and restart tests
-test/test_visual_refinements.js Enemy mesh geometry and continuous climb tests
+web/js/touch-controls.js            Shared pointer-input component
+web/js/graphics-3d.js               Rotation, camera basis, stars and mesh projection
+web/js/enemy-ships.js               Three procedural enemy spacecraft meshes
+web/index.html                      Browser entry point
+web/css/starfighter.css             Responsive cockpit and touch layout
+web/js/starfighter-engine.js        Combat state, camera, timing and rules
+web/js/starfighter-audio.js         Synthesised audio effects
+web/js/starfighter-scenes.js        Procedural launch and station approach artwork
+web/js/starfighter.js               Canvas rendering, live SVG gauges and input
+tests/test_starfighter.js           Combat engine regression tests
+tests/test_starfighter_audio.js     Audio regression tests
+tests/test_touch_controls.js        Shared pointer regression tests
+tests/test_graphics_3d.js           Graphics mathematics regression tests
+tests/test_mission.js               Mission sequencing and state regression tests
+tests/test_trench.js                Trench flight, obstacles, missile animation state and development mode tests
+tests/test_return.js                Escape, return combat, station approach and resource continuity tests
+tests/test_eclipse.js               Eclipse practice entry, climb controls, failure and reset tests
+tests/test_docking.js               Docking geometry, flight controls, retries, landing and restart tests
+tests/test_flight_dynamics.js       Thrust, braking, steering response and transition tests
+tests/test_balance.js               Difficulty profiles, damage, endurance and restart tests
+tests/test_visual_refinements.js    Enemy mesh geometry and continuous climb tests
 README.md                     User and developer documentation
 ROADMAP.md                    Development milestones
 CHANGELOG.md                  Release history
-test/test_release.js           Public entry-point regression checks
+tests/test_release.js               Public entry-point regression checks
 ```
 
 ## Testing
@@ -133,10 +133,10 @@ test/test_release.js           Public entry-point regression checks
 From the repository root:
 
 ```sh
-node --test test/*.js
+node --test tests/*.js
 ```
 
-**133/133 automated tests passed** for v1.0: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. Tests retain the internal `startTest()` engine fixture to initialise individual stages; the public browser interface always starts a normal mission, and the former development query parameter no longer activates practice mode. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.
+**133/133 automated tests passed** for v1.0, both before and after the directory refactoring: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. Tests retain the internal `startTest()` engine fixture to initialise individual stages; the public browser interface always starts a normal mission, and the former development query parameter no longer activates practice mode. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.
 
 ## Credits
 
