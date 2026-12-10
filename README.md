@@ -26,6 +26,10 @@ Extract the complete repository or clone the repository. Open `web/index.html` i
 
 You can fly using a keyboard on a computer or the on-screen controls on a phone or tablet. Sound starts after you launch the mission; use **Sound: On/Off** to mute or restore it. Press P or select Pause whenever you need to interrupt a flight. The game also pauses when the browser loses focus. The flight clock, fuel consumption and laser cooling stop while paused.
 
+## Developer practice mode
+
+Append `?test=1` to `web/index.html` or open the [developer practice mode](https://bondandpollard.github.io/star-fighter/web/?test=1). Select a mission stage and choose **Start practice** to enter it with the existing engine practice assists. The toolbar is hidden at the normal URL. Launch mission, Restart and Fly again always begin a normal mission with the selected difficulty; the practice button can be used again to repeat a stage. Practice is not normal scored play.
+
 ## Choose your difficulty
 
 Before launching, choose Cadet, Standard or Veteran at the top right of the cockpit. Standard is the unchanged v0.8 balance. Cadet gives you more time and protection whilst you learn to fly the complete mission. Veteran places greater pressure on your reserves. Every difficulty uses the same mission, controls, enemy count, obstacle layout, docking tolerances and maximum score.
@@ -142,7 +146,7 @@ From the repository root:
 node --test test/*.js
 ```
 
-**133/133 automated tests passed** for v1.0, both before and after the directory refactoring: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. Tests retain the internal `startTest()` engine fixture to initialise individual stages; the public browser interface always starts a normal mission, and the former development query parameter no longer activates practice mode. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.
+**133/133 automated tests passed** for v1.0, both before and after the directory refactoring: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. The post-release developer-mode update restores explicit `?test=1` practice access using the existing `startTest()` engine fixture. Normal launch and restart remain unchanged. The updated regression suite has 134 tests. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.
 
 ## Credits
 

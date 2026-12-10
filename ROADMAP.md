@@ -29,7 +29,7 @@ Future balancing adjustments are outside the v1.0 scope. Future ideas include fu
 - [x] All 133 regression tests pass before and after refactoring.
 - [ ] Repeat Windows browser acceptance testing and verify the published GitHub Pages application.
 
-The milestone checklists below are retained as development history; the temporary practice URL in the v0.5 checklist is no longer supported by the public v1.0 game.
+The milestone checklists below are retained as development history; the temporary practice URL in the v0.5 checklist was removed for v1.0 and subsequently restored as an explicit opt-in developer tool (`?test=1`). Normal launch and restart remain unassisted.
 
 ## v0.1 acceptance checklist
 

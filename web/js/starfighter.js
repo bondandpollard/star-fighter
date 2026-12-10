@@ -3,6 +3,7 @@
     'use strict';
     const E=StarfighterEngine, R=E.RULES, G=StarfighterGraphics, s=E.createGame();
     const $=id=>document.getElementById(id), canvas=$('view'), ctx=canvas.getContext('2d');
+    const developerMode=new URLSearchParams(window.location.search).get('test')==='1';
     const audio=StarfighterAudio.createAudio(window.AudioContext || window.webkitAudioContext);
     const touch=bindTouchControls($('touch'));
     const keys=new Set(), keyMap={KeyS:'up',KeyX:'down',Comma:'rollLeft',Period:'rollRight',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'rollLeft',ArrowRight:'rollRight',Space:'fire',Equal:'faster',NumpadAdd:'faster',Minus:'slower',NumpadSubtract:'slower'};
@@ -213,7 +214,7 @@
     function clear(){keys.clear();touch.clear();}
     function controls(){ $('difficulty').disabled=E.active(s);const active=steerable()&&!paused;touch.setEnabled(active);$('pause').disabled=!E.active(s);$('pause').textContent=paused?'Resume':'Pause';$('restart').disabled=s.phase==='ready';}
     function overlay(title,text,button,label){$('overlay').hidden=false;$('overlay-title').textContent=title;$('overlay-text').textContent=text;$('start').textContent=button;$('overlay-label').textContent=label;}
-    function begin(){clear();audio.stop();audio.unlock();E.startMission(s,$('difficulty').value);paused=false;effects=[];stars=G.createFlightStars(1600,random);last=0;$('overlay').hidden=true;events();controls();render();}
+    function begin(stage=null){clear();audio.stop();audio.unlock();if(developerMode&&stage!==null)E.startTest(s,stage);else E.startMission(s,$('difficulty').value);$('test-status').textContent=s.testMode?'Practice assists active':'Normal mission';paused=false;effects=[];stars=G.createFlightStars(1600,random);last=0;$('overlay').hidden=true;events();controls();render();}
     function togglePause(){if(!E.active(s))return;paused=!paused;clear();audio.stop();last=0;if(paused)overlay('Flight paused','Simulation, fuel consumption and laser cooling are paused.','Resume','SYSTEM HOLD');else{$('overlay').hidden=true;audio.unlock();}controls();render();}
     function events(){for(const ev of E.drainEvents(s)){audio.play(ev.type);if(ev.type==='phase-changed'){if(ev.phase!=='climb')clear();controls();}const duration={'player-laser':.1,'enemy-laser':.2,'enemy-hit':.18,'enemy-destroyed':.65,'shield-hit':.3,'trench-shot':0}[ev.type];if(duration)effects.push({...ev,life:duration,total:duration});if(ev.type==='game-over'||ev.type==='mission-complete'){clear();controls();const accuracy=s.shots?Math.round(s.hits/s.shots*100):0;overlay(s.phase==='complete'?'Mission accomplished':'Mission failed',`${E.difficulty(s).label.toUpperCase()} — ${s.reason}. Score ${s.score} · ${s.kills}/${R.enemyCount+R.returnCount} destroyed · ${accuracy}% accuracy · ${Math.round(s.energy)}% fuel remaining.`, 'Fly again','MISSION DEBRIEF');}}}
     function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!paused){if(E.active(s)){const input={};for(const a of Object.values(keyMap))input[a]=[...keys].some(code=>keyMap[code]===a)||touch.has(a);const before=s.elapsed,phase=s.phase;E.advance(s,input,dt);const speed=(phase==='hyperspace'||phase==='return-hyperspace')?1+12*Math.sin(Math.PI*E.progress(s)):steerable()?s.speed:1;G.advanceFlightStars(stars,s.camera,(s.elapsed-before)*speed,random);events();}effects=effects.filter(f=>(f.life-=dt)>0);}render();requestAnimationFrame(frame);}
@@ -221,6 +222,13 @@
     // Maintain a separate key state per physical key, including alternate bindings.
     // (Releasing one binding must not cancel a still-held alternate.)
     window.addEventListener('keyup',e=>{if(keyMap[e.code])keys.delete(e.code);});
+    if(developerMode){
+        $('test-controls').hidden=false;
+        for(const stage of E.TEST_STAGES){
+            const option=document.createElement('option');option.value=stage;option.textContent=stage.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());$('test-stage').appendChild(option);
+        }
+        $('test-start').addEventListener('click',()=>begin($('test-stage').value));
+    }
     $('start').addEventListener('click',()=>paused?togglePause():begin());$('restart').addEventListener('click',()=>begin());$('pause').addEventListener('click',togglePause);
     $('sound').addEventListener('click',()=>{audio.setEnabled(!audio.enabled);if(audio.enabled)audio.unlock();$('sound').textContent='Sound: '+(audio.enabled?'On':'Off');$('sound').setAttribute('aria-pressed',String(audio.enabled));});
     function focusLost(){clear();if(E.active(s)&&!paused)togglePause();}

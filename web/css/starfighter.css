@@ -69,3 +69,9 @@
 .briefing{max-height:100%;overflow:auto;clip-path:none;border-radius:6px}
 @media(max-width:650px){.flight-options label{font-size:10px}.flight-options select{padding:3px}.flight-options .version{max-width:none;font-size:8px}.masthead{gap:6px}.overlay{padding:4px}.briefing{width:min(96%,400px);padding:6px 9px}.briefing h2{margin:1px 0 3px}.briefing p{line-height:1.25}.briefing .eyebrow{font-size:9px}}
 @media (orientation:landscape) and (max-height:600px) and (pointer:coarse){.flight-options{flex-direction:row;align-items:center;gap:8px}.overlay{padding:4px}.briefing{padding:6px 10px}.briefing h2{font-size:15px;margin:1px 0 3px}.briefing p{font-size:11px;line-height:1.25;margin:2px 0 6px}}
+
+/* Developer tools are shown only on explicit query-string opt-in. */
+.test-controls[hidden]{display:none}
+.test-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 13px;border-top:1px solid #365661;background:#10232c;font-size:11px;color:var(--amber)}
+.test-controls select{background:#102a36;color:var(--ink);border:1px solid #3a6976;border-radius:4px;padding:4px;font:inherit}
+.test-controls button{padding:5px 8px;font-size:11px}

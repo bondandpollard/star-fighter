@@ -43,6 +43,12 @@
         <section class="instrument" id="energy-panel"><h2><b>E</b> ENERGY <small>FUEL</small></h2><div class="dial" id="energy-dial"></div><div class="instrument-status" id="energy-status">RESERVES NORMAL</div></section>
     </div>
     <div class="command-bar"><span id="status" role="status">SYSTEMS READY</span><div class="commands"><button id="pause" type="button" disabled>Pause</button><button id="sound" type="button" aria-pressed="true">Sound: On</button><button id="restart" type="button" disabled>Restart</button></div></div>
+    <div id="test-controls" class="test-controls" hidden>
+        <strong>DEVELOPER MODE</strong>
+        <label for="test-stage">Practice stage <select id="test-stage"></select></label>
+        <button id="test-start" type="button">Start practice</button>
+        <span id="test-status" role="status">Normal mission</span>
+    </div>
 </section>
 <section id="touch" class="touch" aria-label="Touch controls">
     <div class="pad" aria-label="Pitch and roll">

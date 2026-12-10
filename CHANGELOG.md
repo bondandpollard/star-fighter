@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased — directory refactoring
+## Unreleased — directory refactoring and developer mode
 
 - Move all browser JavaScript into `web/js/` and the stylesheet into `web/css/`; keep `web/index.html` unchanged as the entry point.
 - Retain `test/` for automated regression tests and update HTML, module, regression test and documentation references to the relocated web assets.
 - No gameplay changes; all 133 regression tests pass before and after the refactoring.
+- Restore opt-in developer practice mode via `?test=1`, with a stage selector and normal mission restart; retain existing engine rules. Update release-entry checks.
 
 ## 1.0.0 — 2026-12-10
 
