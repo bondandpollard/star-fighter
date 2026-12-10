@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="starfighter.css">
 <script defer src="../js/touch-controls.js"></script>
 <script defer src="../js/graphics-3d.js"></script>
+<script defer src="../js/enemy-ships.js"></script>
 <script defer src="starfighter-engine.js"></script>
 <script defer src="starfighter-audio.js"></script>
 <script defer src="starfighter-scenes.js"></script>
@@ -16,9 +17,8 @@
 <main class="game">
 <header class="masthead">
     <div><p class="eyebrow">BOND &amp; POLLARD // ARCADE PROJECTS</p><h1>STARFIGHTER <span>OPERATION ECLIPSE</span></h1></div>
-    <span class="version">TRENCH RUN · V0.5</span>
+    <div class="flight-options"><span class="version">OPERATION ECLIPSE · V1.0</span><label for="difficulty">Difficulty <select id="difficulty"><option value="cadet">Cadet</option><option value="standard" selected>Standard</option><option value="veteran">Veteran</option></select></label></div>
 </header>
-<section id="test-controls" class="test-controls" hidden aria-label="Temporary development controls"><strong>DEVELOPMENT MODE</strong><label for="test-stage">Start at</label><select id="test-stage"><option value="launch">Launch</option><option value="departure">Departure</option><option value="hyperspace">Hyperspace</option><option value="combat">Combat</option><option value="approach">Station approach</option><option value="trench" selected>Trench run</option><option value="explosion">Explosion</option></select><button id="test-start" type="button">Start test stage</button><span>No damage or fuel loss · easier combat and target</span></section>
 <section class="cockpit" aria-label="Starfighter cockpit">
     <div class="mission-bar">
         <div><span class="eyebrow">SCORE</span><strong id="score">000000</strong></div>
@@ -26,13 +26,13 @@
         <div class="mission-time"><span class="eyebrow">FLIGHT TIME</span><strong id="elapsed">00:00</strong></div>
     </div>
     <div class="viewport">
-        <canvas id="view" width="960" height="450" aria-label="Space combat view with targeting sight and enemy fighter"></canvas>
+        <canvas id="view" width="960" height="450" aria-label="Flight view with fixed sight and mission scenery"></canvas>
         <div id="warning" class="warning" hidden></div>
         <div id="overlay" class="overlay">
             <div class="briefing">
                 <p class="eyebrow" id="overlay-label">MISSION BRIEFING</p>
                 <h2 id="overlay-title">Operation Eclipse</h2>
-                <p id="overlay-text">Launch from the station, enter hyperspace, destroy ten interceptors and navigate the enemy station trench.</p>
+                <p id="overlay-text">Intelligence has uncovered Eclipse, a secret weapon aboard an enemy space station. Launch from the station, enter hyperspace, defeat the interceptors, destroy Eclipse and dock at the friendly station.</p>
                 <button id="start" class="primary" type="button">Launch mission</button>
             </div>
         </div>
@@ -45,15 +45,15 @@
     <div class="command-bar"><span id="status" role="status">SYSTEMS READY</span><div class="commands"><button id="pause" type="button" disabled>Pause</button><button id="sound" type="button" aria-pressed="true">Sound: On</button><button id="restart" type="button" disabled>Restart</button></div></div>
 </section>
 <section id="touch" class="touch" aria-label="Touch controls">
-    <div class="pad" aria-label="Steering">
-        <button data-input="up left" aria-label="Up left">↖</button><button data-input="up" aria-label="Up">↑</button><button data-input="up right" aria-label="Up right">↗</button>
-        <button data-input="left" aria-label="Left">←</button><span class="pad-centre">NAV</span><button data-input="right" aria-label="Right">→</button>
-        <button data-input="down left" aria-label="Down left">↙</button><button data-input="down" aria-label="Down">↓</button><button data-input="down right" aria-label="Down right">↘</button>
+    <div class="pad" aria-label="Pitch and roll">
+        <button data-input="up rollLeft" aria-label="Pitch down and roll left">↖</button><button data-input="up" aria-label="Pitch nose down">↑</button><button data-input="up rollRight" aria-label="Pitch down and roll right">↗</button>
+        <button data-input="rollLeft" aria-label="Roll left">↶</button><span class="pad-centre">NAV</span><button data-input="rollRight" aria-label="Roll right">↷</button>
+        <button data-input="down rollLeft" aria-label="Pitch up and roll left">↙</button><button data-input="down" aria-label="Pitch nose up">↓</button><button data-input="down rollRight" aria-label="Pitch up and roll right">↘</button>
     </div>
-    <p class="touch-hint">STEER<br>AND FIRE</p>
-    <button class="fire" data-input="fire" aria-label="Fire laser">FIRE</button>
+    <p class="touch-hint">PITCH / ROLL<br>AND FIRE</p>
+    <div class="touch-actions"><button class="fire" data-input="fire" aria-label="Fire">FIRE</button><div class="throttle"><button data-input="slower" aria-label="Brake">−</button><button data-input="faster" aria-label="Apply thrust">+</button></div></div>
 </section>
-<details class="help"><summary>Flight manual / controls</summary><p>Arrow keys or WASD turn the spacecraft. Up/W pushes the stick forward (nose down); Down/S pulls it back (nose up). Left/right controls yaw; Q/E roll; hold Space to fire. The sight stays centred. Use the amber edge arrow to find targets outside the view; pull back to reach a target above you, push forward for one below. P pauses. On touch screens use the directional pad and FIRE together. Align the sight with a fighter and hit it twice. When incoming fire is indicated, turn until the centre sight is outside the red warning circle before the shot arrives. At maximum laser heat, firing locks until the temperature falls to 50%. The final hit after shields reach zero destroys your craft. Fuel lasts 15 minutes of active flight, including automatic travel.</p><p>Version 0.5 adds an interactive trench after the station approach. Use the same stick controls to steer through the illuminated gates. Follow the alignment cues; impacts cost shields. Align with the Eclipse node when it opens, then press Space or FIRE to launch a fictional mission charge. Three charges are available; release FIRE between attempts. The mission ends after the destruction animation. Return travel and docking remain planned. Temporary test mode: append ?test=1 to the page URL, select a stage and press Start test stage.</p></details>
+<details class="help"><summary>Flight manual / controls</summary><p>Fly with S (nose down), X (nose up), comma / &lt; (roll left) and full stop / &gt; (roll right). Arrow keys are alternatives. Roll to put the target above or below the sight, then pitch to align. Hold Space to fire; hold + for thrust and − to brake. Release to coast at the resulting speed. Pitch and roll ramp up and settle briefly after release. P pauses. On touch screens use the pitch-and-roll pad, FIRE and speed buttons. Interceptors, Raiders and Sentinels have different silhouettes but each requires two hits. Turn away from incoming fire before the pulse arrives; rolling alone will not evade it. Lasers lock at maximum heat until cooled to 50%. A further hit after shields reach zero destroys your fighter. Standard fuel lasts 15 minutes of active flight. Select Cadet, Standard or Veteran before launching; the setting changes shield damage, fuel endurance and combat warning time, not controls or scoring.</p><p>Bank and pitch through eight structures in the open trench. With wings level, pitch moves you vertically; bank to steer sideways. Use − to slow down for difficult obstacles. Avoid the walls and floor. When the Eclipse weapon comes into view, align the sight and press Space or FIRE to launch a missile. Release FIRE between attempts. Three missiles are available. After the Eclipse strike, hold X (or Down) to complete the climb gauge. Your fighter continues moving forward as the trench drops beneath it; your wings level automatically for this sequence. Then escape the station, defeat the final five interceptors and return home. During docking, bank and pitch to centre the bay, match its rotation and brake early and reduce actual speed to 80% or less. Green indicators confirm safe alignment. Failed entry costs shields according to difficulty and restarts the approach. Successful entry starts an automatic landing.</p></details>
 <footer>Dedicated to Alan and Pamela Bond · Inspired by Ian Bond's 1986 Acorn Electron game · <a href="https://github.com/bondandpollard/star-wars">Original restoration</a></footer>
 </main>
 </body>

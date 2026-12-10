@@ -56,4 +56,16 @@
     .instrument .dial{max-width:92px}
 }
 
-.test-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;margin:0 0 8px;border:1px solid #8e6636;background:#342819;color:#ffd079;font-size:12px}.test-controls[hidden]{display:none}.test-controls select{background:#111c25;color:#e6f6fa;padding:6px;border:1px solid #6e8790}.test-controls strong{letter-spacing:.06em}.test-controls span{font-size:11px}
+
+/* Shared pitch/roll pad and compact touch throttle. */
+.touch-actions{display:flex;flex-direction:column;align-items:center;gap:5px}.throttle{display:flex;gap:4px}.throttle button{min-width:34px;min-height:30px;padding:3px;touch-action:none}.touch-actions .fire{margin:0}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){.touch-actions{grid-column:3;grid-row:2;align-self:center;justify-self:center}.touch-actions .fire{width:66px;height:62px}.throttle button{min-width:32px}}
+/* v0.9: compact flight options and a scrollable briefing on short screens. */
+.flight-options{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.flight-options label{display:flex;gap:5px;align-items:center;font:11px Consolas,monospace;color:var(--dim)}
+.flight-options select{background:#102a36;color:var(--ink);border:1px solid #3a6976;border-radius:4px;padding:3px 6px;font:inherit}
+.flight-options select:disabled{opacity:.65}
+.overlay{min-height:0;overflow:auto}
+.briefing{max-height:100%;overflow:auto;clip-path:none;border-radius:6px}
+@media(max-width:650px){.flight-options label{font-size:10px}.flight-options select{padding:3px}.flight-options .version{max-width:none;font-size:8px}.masthead{gap:6px}.overlay{padding:4px}.briefing{width:min(96%,400px);padding:6px 9px}.briefing h2{margin:1px 0 3px}.briefing p{line-height:1.25}.briefing .eyebrow{font-size:9px}}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){.flight-options{flex-direction:row;align-items:center;gap:8px}.overlay{padding:4px}.briefing{padding:6px 10px}.briefing h2{font-size:15px;margin:1px 0 3px}.briefing p{font-size:11px;line-height:1.25;margin:2px 0 6px}}

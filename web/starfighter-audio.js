@@ -2,9 +2,13 @@
 (function (root) {
     'use strict';
     const effects = {
+        'docking-entry': [{type:'sine',from:440,to:660,duration:.25,volume:.06}],
+        'docking-retry': [{type:'triangle',from:380,to:190,duration:.25,volume:.06}],
+        'docking-captured': [{type:'sine',from:520,to:780,duration:.4,volume:.06}],
+        'escape': [{noise:true,from:90,to:490,duration:1.4,volume:.09},{type:'triangle',from:55,to:160,duration:1.3,volume:.06}],
         'trench-entry': [{type:'triangle',from:250,to:700,duration:.4,volume:.06}],
         'gate-cleared': [{type:'sine',from:700,to:950,duration:.12,volume:.05}],
-        'trench-shot': [{type:'triangle',from:180,to:820,duration:.25,volume:.08}],
+        'trench-shot': [{type:'triangle',from:180,to:820,duration:.45,volume:.08}],
         'trench-missed': [{type:'triangle',from:380,to:120,duration:.2,volume:.06}],
         'launch': [{noise:true, from:120, to:650, duration:1.5, volume:0.11},
                    {type:'triangle', from:45, to:150, duration:1.4, volume:0.075}],

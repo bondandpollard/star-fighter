@@ -4,71 +4,106 @@ A retro-inspired arcade space combat game by Ian Bond, developed with AI-assiste
 
 **Dedicated to Alan and Pamela Bond**, who gave Ian an Acorn Electron for Christmas in 1983 and inspired his lifelong interest in computing.
 
-## Current release: v0.5 — Interactive trench run
+## Operation Eclipse — mission briefing
 
-The accepted v0.4 launch, hyperspace, combat and approach now lead into an interactive arcade trench stage and destruction sequence. All artwork and sound are generated programmatically. The cockpit and normal combat rules are retained. The original Star Wars restoration remains unchanged in its own repository.
+Intelligence has uncovered **Eclipse**, a secret weapon aboard an enemy space station. If it becomes operational, the consequences for the fleet will be catastrophic. You have been selected to pilot a starfighter into the sector and destroy the weapon before it can be activated.
 
-## Run locally
+Your mission begins in the launch bay of a friendly station. Once launch is authorised, your fighter automatically clears the bay and enters hyperspace. On emerging in the enemy sector, you take control. Ten enemy interceptors stand between you and Eclipse. Defeat them, conserve your shields and fuel, and approach the station.
 
-Extract the complete repository or clone it once published. Open `web/index.html` in a modern web browser and select **Launch mission**. No installation, local server, external graphics library or audio files are required. Keep the directory structure intact. Node.js is required only for automated tests.
+The final approach brings you into an open trench on the station's surface. Structures rise from the floor and protrude from the walls. Fly around them without losing your remaining shields. Eclipse appears as an illuminated structure ahead. Complete the arcade target challenge, then pull up out of the trench and into open space. Destroying Eclipse is only half the battle: you must survive the journey home.
 
-## Mission sequence
+This is **v1.0 — the complete Operation Eclipse mission**. The entire mission is playable from launch to safe return. The fighter accelerates, brakes and responds gradually to steering inputs. Choose your difficulty before launch. The original 1986 game is preserved separately in the Star Wars restoration repository.
 
-| Stage | Objective | Control |
-| --- | --- | --- |
-| 01 — Launch | Fly out through the illuminated launch bay (3 seconds) | Automatic |
-| 02 — Departure | Clear the station (2 seconds) | Automatic |
-| 03 — Hyperspace | Travel to the combat sector (3 seconds) | Automatic |
-| 04 — Combat | Destroy ten interceptors | Player-controlled |
-| 05 — Approach | Fly towards the rotating fictional station (5 seconds) | Automatic |
-| 06 — Trench | Navigate four illuminated gates, align with the fictional Eclipse node and launch a mission charge | Player-controlled |
-| 07 — Destruction | Animated burst and escape sequence (2.5 seconds) | Automatic |
-| Debrief | Display score, accuracy, destroyed enemies and remaining fuel | Restart available |
+## Getting started
 
-The mission ends after the trench destruction sequence in v0.5. Return travel, final interception and docking are future milestones. During automatic flight, steering and firing are disabled; the pause and sound controls remain available. Fuel consumption and laser cooling continue during all active phases and stop when paused. Shields, score and remaining fuel are carried from combat through approach and trench without resetting. The trench uses lateral steering and a fixed central sight; roll is disabled during this arcade stage.
+Extract the complete repository or clone the repository. Open `web/index.html` in a modern browser and select **Launch mission**. No installation, local web server, external graphics library or audio files are required. Keep the directory structure intact. Node.js is only required to run the automated tests.
 
-## Controls
+You can fly using a keyboard on a computer or the on-screen controls on a phone or tablet. Sound starts after you launch the mission; use **Sound: On/Off** to mute or restore it. Press P or select Pause whenever you need to interrupt a flight. The game also pauses when the browser loses focus. The flight clock, fuel consumption and laser cooling stop while paused.
+
+## Choose your difficulty
+
+Before launching, choose Cadet, Standard or Veteran at the top right of the cockpit. Standard is the unchanged v0.8 balance. Cadet gives you more time and protection whilst you learn to fly the complete mission. Veteran places greater pressure on your reserves. Every difficulty uses the same mission, controls, enemy count, obstacle layout, docking tolerances and maximum score.
+
+| Setting | Shield damage per impact | Fuel endurance | Combat warning |
+| --- | ---: | ---: | ---: |
+| Cadet | 10 points | 20 min | 1.15 s |
+| Standard | 20 points | 15 min | 0.85 s |
+| Veteran | 25 points | 12 min | 0.70 s |
+
+The setting is locked during active flight (including pause). You can choose a new difficulty after debrief; restarting uses the currently selected setting. The mission debrief identifies your difficulty.
+
+## Flight manual
+
+During combat, you steer the spacecraft rather than the targeting sight. The sight is fixed in the centre of the cockpit and the stars and enemy spacecraft move relative to your heading. The controls are inspired by the original Elite: roll to bring a target above or below your sights, then pitch towards it. Push forward to lower the nose and pull back to raise it. The amber edge marker and bearing display help you locate a target outside your field of view. The bearing display represents angular direction, not distance.
 
 | Action | Keyboard | Touch screen |
 | --- | --- | --- |
-| Yaw left/right | Left/Right or A/D | Left/right pad |
-| Pitch nose down (stick forward) | Up or W | Up arrow |
-| Pitch nose up (stick back) | Down or S | Down arrow |
-| Roll left/right | Q / E | Not assigned on touch screens |
-| Fire lasers | Hold Space | Hold FIRE |
+| Pitch nose down (stick forward) | S or Up | Up arrow |
+| Pitch nose up (stick back) | X or Down | Down arrow |
+| Roll left | Comma (` , ` / `<`) or Left | Left curved arrow |
+| Roll right | Full stop (`.` / `>`) or Right | Right curved arrow |
+| Fire lasers / launch missile | Space | FIRE |
+| Apply thrust / brake | + / − (or numeric keypad) | + / − |
 | Pause/resume | P or Pause button | Pause button |
 | Mute/unmute | Sound button | Sound button |
 | Start again | Restart / Fly again | Restart / Fly again |
 
-The vertical controls follow aircraft joystick convention: pushing forward pitches the nose down and moves the external scene upwards; pulling back pitches the nose up and moves the scene downwards. This applies to diagonal touch and keyboard input as well. To follow a target above the sight, pull back; to follow one below, push forward.
+You need not hold Shift for the comma and full stop keys. The equals key also increases speed. There is no dedicated yaw key in this flight scheme. On mobile, the diagonal buttons combine pitch and roll; movement and firing can be held simultaneously. Landscape orientation puts the pad and firing controls on opposite sides of the cockpit.
 
-The game pauses automatically when the browser loses focus. On mobile, steering and firing may be held simultaneously; landscape places them on opposite sides of the cockpit. Sound starts after user interaction.
+Forward travel is automatic, but you now control the fighter's thrust. Hold + to accelerate and − to brake. The drive takes a short time to respond; release the key and the thrust or braking fades out, leaving the fighter coasting at its resulting speed. The cockpit displays actual speed and a separate THRUST / BRAKE indicator; COAST means neither is being applied. Speed remains between 65% and 135% of nominal speed. Braking is stronger than acceleration.
 
-## Combat rules
+Pitch and roll also build up over a fraction of a second, and settle briefly after you release the controls. This makes the fighter feel less like an instantly moving cursor, while keeping it responsive enough for an arcade game. Anticipate the movement and release the controls slightly before reaching your desired heading or bank. Pitch and roll use local spacecraft axes during combat; roll is faster during trench flight for arcade accessibility.
 
-- Destroy ten enemy interceptors, one at a time. Each requires two laser hits and awards 100 points. Turn the spacecraft until the fixed targeting display indicates a lock, then fire. Enemies patrol within their original local region and may leave the viewing window as you turn. Follow the amber edge arrow and target-bearing display to reacquire them.
-- **L — Laser:** temperature increases by 16 percentage points per shot and cools continuously at 18 points per second. Minimum interval between shots is 0.18 seconds. When heat reaches 100%, firing is locked until temperature drops to 50% or below. Use controlled bursts.
-- **S — Shields:** begin at 100%. A successful enemy hit removes 20 percentage points. Reaching zero does not immediately destroy the ship; the next hit does. Turn away from the threatened heading before the pulse arrives (0.85-second warning). The red warning circle moves relative to the fixed sight; rolling alone does not evade the attack. Enemies initiate an attack only when visible. Destroying the attacking enemy also cancels the attack.
-- **E — Energy:** represents fuel; 100% corresponds to 15 minutes of active simulation. It is consumed continuously during combat and automatic travel, not while paused. Fuel exhaustion ends the game.
-- Completing the ten-enemy objective starts the automatic station approach. Completing the trench or losing the fighter displays a debrief with score, kills, accuracy and remaining fuel.
+In combat, speed changes starfield motion rather than enemy range. In the trench it changes actual course progression, giving you more or less time to steer. During docking, speed determines the closing rate, and safe entry requires actual speed of 80% or less. Brake early and allow the speed to settle before entering the bay. The climb retains its scripted attitude-gauge handling, and automatic travel stages retain their scripted timings. Fuel consumption remains based on active flight time; this is a damped arcade model, not a free-flight Newtonian simulation.
 
-These are initial tuning values. Difficulty and gameplay balance will be assessed during acceptance testing. Yaw and pitch use a provisional turn rate of 0.72 radians per second (about 41 degrees per second); roll is 1.15 radians per second. Forward travel is automatic and represented by the starfield. The bearing display shows angular direction (centre = ahead, rim = directly behind), not physical range.
+## The cockpit instruments
 
-## Trench run
+Watch your three instruments throughout the mission.
 
-Follow the illuminated openings and directional cues using the same aircraft-style stick controls. The ship advances automatically; the arrows change its lateral position rather than its heading during the trench. Passing outside an opening damages shields by 20 percentage points; a subsequent impact at zero shields destroys the craft. Four gates pass during the first 16 seconds. The fictional Eclipse node opens at 18 seconds. When NODE ALIGNED — FIRE appears, press Space or FIRE. There are three charges; release FIRE between attempts. A successful hit awards 500 points and triggers the destruction animation. Missing all three charges or running out of time (26 seconds total) ends the mission. These arcade values are provisional. The charge animation is an abstract visual effect, not a physical projectile simulation.
+**L — Laser temperature.** Your lasers heat up by 16 percentage points per shot and cool at 18 points per second. Shots are separated by at least 0.18 seconds. Once the temperature reaches 100%, the lasers lock until they cool to 50% or less. Use short bursts to avoid overheating. Three enemy designs alternate through both waves: the original swept-wing Interceptor, the bronze twin-pod Raider and the green armoured Sentinel. Each requires two hits and awards 100 points; their appearance is different, but their combat rules are identical.
 
-## Temporary development mode
+**S — Shields.** Your fighter starts with full shields. Incoming enemy fire is announced by a red warning circle; steer away before the pulse arrives. The warning includes a countdown; in Standard mode it lasts 0.85 seconds. Rolling alone does not evade it, and destroying the attacking enemy cancels its attack. In Standard mode each hit costs 20 percentage points of shielding. Once shields reach zero, another hit destroys your fighter. Impacts during the trench run also consume shields, so the better you fly during combat, the better your chances of completing the mission.
 
-Open `web/index.html?test=1` (append `?test=1` to the browser address after opening the local file). A clearly labelled development toolbar appears. Select Launch, Departure, Hyperspace, Combat, Station approach, Trench run or Explosion and click **Start test stage**. It can be used repeatedly, even during a mission. Test runs have full shields and fuel, one-hit combat enemies and a larger final target tolerance; missed charges are replenished. The trench timer still applies. The normal Launch mission / Restart / Fly again buttons begin a normal mission with all assists off. Remove the query string to hide the test toolbar entirely. Test runs are labelled TEST and do not represent normal gameplay scores. The feature is temporary and should be removed before the final release.
+**E — Energy.** This is your remaining fuel. In Standard mode a full tank provides 15 minutes of active flight, including automatic stages. If the fuel runs out, the mission ends. Fuel, shields, temperature and score carry forward between stages; there is no automatic refuelling or shield restoration at the trench entrance.
+
+## The open trench
+
+After the tenth interceptor falls, the station comes into view. The approach is automatic. As you enter the trench, stars are visible above the walls and the floor rushes past beneath you. Your craft banks as you roll, rotating the view around the fixed sight. Pitch moves the craft across the trench in its local vertical direction: with wings level it moves vertically, and at a quarter-turn bank it moves sideways. Roll alone does not change your position. This is deliberately an arcade flight model, not full inertial flight.
+
+Eight amber structures lie ahead, including side projections, a raised platform, a crossbeam, a central pillar, a tower and a bridge. The HUD names the next obstacle and estimates its arrival time at your current speed. A clear-path message tells you whether your current position would clear that structure. Slow down if you need more time to manoeuvre, or accelerate for a more demanding run. Pass beside, above or below the structures where space permits. The upper flight limit is non-damaging open sky; pushing against a side wall or floor can damage your shields. Obstacle crossings are checked once each, and continuous outward contact at a boundary is checked once per contact.
+
+## The Eclipse strike
+
+An illuminated structure appears ahead during the closing section of the trench. Its rotating amber rings mark the arcade objective. The normal alignment marker is smaller than in the previous version, so the encounter requires more precise control. The structure grows as the course progresses. When the FIRE prompt appears, press Space or FIRE to launch a missile. Release FIRE between attempts. The animated missile is a brief screen-space arcade effect, not a physical simulation. Three missiles are available in a normal run, and completing the target challenge awards 500 points. If the target challenge is not completed before the end of the course, or all three missiles are exhausted, the mission fails.
+
+As soon as the successful missile animation finishes, the **PULL UP** display appears. Hold X (or Down on the keyboard or touch pad) to fill the climb gauge and pitch the camera up towards open space. The fighter levels its wings automatically during this short arcade sequence. The fighter continues moving forwards after missile launch and throughout the pull-up. As the nose rises, forward course motion gradually gives way to vertical movement and the trench drops away beneath the fighter. A normal run must complete the climb gauge before its countdown expires. Once the climb is complete, a spectacular destruction effect leads into the escape sequence. Your shields, fuel and score carry forward; the climb does not award additional points.
+
+## Escape and return journey
+
+Watch the enemy station recede into the distance. Five pursuing interceptors then appear, one at a time. They move faster than those encountered on the outward journey, but your controls and laser system remain the same. The HUD counts this second wave separately, whilst the score and flight time continue to accumulate. No shields or fuel are restored.
+
+Once the last interceptor has been defeated, your fighter automatically enters hyperspace for the journey home. A rotating polygonal friendly station appears ahead, with a luminous rectangular bay at its centre. The initial approach is automatic, but you must fly the final approach yourself.
+
+## Docking at the friendly station
+
+The station's rectangular entrance is turning slowly as you approach. Centre the entrance in your fixed sight by banking and pitching, just as you did in the trench. Roll to match the bay's orientation, and use − to brake early, allowing actual speed to settle at 80% or less. The three docking indicators turn green independently as you satisfy each condition. Maintain all three until the fighter reaches the entrance; there is no need to press FIRE. The bay-offset display shows the direction of the entrance relative to the fighter. The range is expressed in arcade game units, not physical metres.
+
+A safe entry automatically transfers control to the docking system, which takes you through the illuminated corridor and completes the landing. If you arrive too fast, off-centre or at the wrong roll angle, the impact consumes shield points according to difficulty and the approach restarts. A further impact with no shields remaining destroys the fighter. Your position, bank, speed and remaining resources carry forward into a retry, but residual thrust and steering rates are reset, so correct your flight before the next arrival. The station continues to rotate.
+
+Only after landing does the **Mission accomplished** debrief appear, showing your difficulty, score, combat accuracy, enemies destroyed and remaining fuel. A successful normal run scores 2,000 points: 1,500 for fifteen interceptors and 500 for Eclipse. Docking itself awards no additional points. Select Fly again to launch a fresh mission.
 
 ## Architecture
 
-All graphics are generated from code. The cockpit uses HTML/CSS, SVG instrument dials and Canvas artwork. The engine depends on the pure `js/graphics-3d.js` mathematics module but has no DOM, audio or renderer dependencies. Three orthonormal basis vectors describe the camera orientation. Each input step rotates the camera about its local axes and re-orthogonalises the basis to avoid numerical drift. World coordinates are transformed into camera coordinates using dot products, then projected through a perspective camera (focal length 480 logical pixels). The sight remains at (480, 225). Target acquisition uses the same projected centre as the renderer and the existing 31-pixel acquisition radius. Rear-facing points are rejected. Each enemy has a fixed world-relative patrol frame established when it spawns; new enemies spawn in front of the player's current heading. Model depth variation is a perspective effect, not a physical pursuit simulation. The 3D starfield translates opposite the local forward direction and recycles stars within a bounded volume; pause stops motion and fuel consumption. Face-depth sorting and near-plane rejection remain deliberately simple; general polygon clipping and hidden-line removal are deferred. The separate `starfighter-scenes.js` renderer draws the polygonal launch tunnel, perspective-projected station mesh, arcade gate course and destruction effect; the starfield accelerates into streaks during hyperspace. The engine owns the phase transitions and clocks. Audio adds launch and station detection to the existing hyperspace effect; shared touch input and graphics mathematics are unchanged. No graphics library is used. The engine retains its original combat-only `start()` entry point for regression tests, while the browser calls `startMission()`.
+All graphics are generated from code. The cockpit uses HTML/CSS, SVG instrument dials and Canvas artwork. The engine depends on the pure `js/graphics-3d.js` mathematics module but has no DOM, audio or renderer dependencies. Three orthonormal basis vectors describe the camera orientation. Each input step rotates the camera about its local axes and re-orthogonalises the basis to avoid numerical drift. World coordinates are transformed into camera coordinates using dot products, then projected through a perspective camera (focal length 480 logical pixels). The sight remains at (480, 225). Target acquisition uses the same projected centre as the renderer and the existing 31-pixel acquisition radius. Rear-facing points are rejected. Each enemy has a fixed world-relative patrol frame established when it spawns; new enemies spawn in front of the player's current heading. Model depth variation is a perspective effect, not a physical pursuit simulation. The 3D starfield translates opposite the local forward direction and recycles stars within a bounded volume; pause stops motion and fuel consumption. Face-depth sorting and near-plane rejection remain deliberately simple; general polygon clipping and hidden-line removal are deferred. The separate `starfighter-scenes.js` renderer draws the polygonal launch tunnel, perspective-projected station mesh, open trench and obstacle course and destruction effect, receding enemy station and rotating friendly station; the starfield accelerates into streaks during hyperspace. The engine owns the phase transitions and clocks. Trench movement is a bank-relative two-dimensional translation; the renderer projects shared obstacle geometry using the same roll basis. Course progress integrates actual speed independently of the fuel clock. The Eclipse structure is drawn procedurally; its displayed arcade marker and alignment check share the same radius. The climb uses an independent pitch gauge and camera basis, with near-plane polygon clipping for the receding trench. Its visual course progress and lift accumulate continuously using actual arcade speed and the midpoint pitch of each simulation step. The three enemy meshes live in a renderer-independent artwork module, selected in a repeating order by cumulative kill count without changing the combat engine. It is a cinematic arcade transition rather than a physical flight model. Docking uses bank-relative planar translation, a speed-dependent closing range and a shared station pose. Position is checked in the rotating bay frame; roll error is measured modulo a half-turn because the opening is rectangular. All three checks (position, roll and speed) must pass at entry. A scripted corridor sequence then completes the landing. The legacy yaw input remains available to the engine regression harness but is not exposed by the game controls. Audio adds launch and station detection to the existing hyperspace effect; shared touch input and graphics mathematics are unchanged. No graphics library is used. The engine retains its original combat-only `start()` entry point for regression tests, while the browser calls `startMission()`.
+
+### Flight dynamics
+
+The engine stores normalised thrust, yaw, pitch and roll rates in `s.controls`. A linear slew-rate limiter integrates the transition from the old rate to the demanded rate over each simulation step, including any time spent at the requested rate. Steering takes 0.12 seconds to reach full rate from rest, with the same damping interval on release. Thrust takes 0.20 seconds to reach full demand. Positive thrust adds up to 0.50 nominal-speed units per second and braking subtracts up to 0.75. Speed is bounded at 0.65–1.35. Reversing the drive passes through zero before applying the opposite demand. The engine advances in substeps of at most 1/60 second. The camera uses integrated local-axis angles; bank-relative trench and docking movement use the integrated pitch rate and midpoint bank. Phase transitions and docking retries clear residual control rates while retaining actual speed. Restart restores nominal speed and neutral controls. These values are configurable engine constants. There is no independent three-dimensional inertial velocity vector, and enemy patrol geometry, scripted travel and mission scoring remain unchanged. Fuel consumption is time-based; endurance depends on the chosen difficulty.
 
 ```text
 js/touch-controls.js          Shared pointer-input component
 js/graphics-3d.js             Rotation, camera basis, stars and mesh projection
+js/enemy-ships.js             Three procedural enemy spacecraft meshes
 web/index.html                Browser entry point
 web/starfighter.css           Responsive cockpit and touch layout
 web/starfighter-engine.js     Combat state, camera, timing and rules
@@ -80,9 +115,17 @@ test/test_starfighter_audio.js Audio regression tests
 test/test_touch_controls.js   Shared pointer regression tests
 test/test_graphics_3d.js       Graphics mathematics regression tests
 test/test_mission.js           Mission sequencing and state regression tests
-test/test_trench.js            Trench flight, gates, target and development mode tests
+test/test_trench.js            Trench flight, obstacles, missile animation state and development mode tests
+test/test_return.js            Escape, return combat, station approach and resource continuity tests
+test/test_eclipse.js           Eclipse practice entry, climb controls, failure and reset tests
+test/test_docking.js           Docking geometry, flight controls, retries, landing and restart tests
+test/test_flight_dynamics.js   Thrust, braking, steering response and transition tests
+test/test_balance.js           Difficulty profiles, damage, endurance and restart tests
+test/test_visual_refinements.js Enemy mesh geometry and continuous climb tests
 README.md                     User and developer documentation
-ROADMAP.md                    Planned development milestones
+ROADMAP.md                    Development milestones
+CHANGELOG.md                  Release history
+test/test_release.js           Public entry-point regression checks
 ```
 
 ## Testing
@@ -93,10 +136,8 @@ From the repository root:
 node --test test/*.js
 ```
 
-v0.5 automated results: **71/71 passed** (25 combat, 15 graphics, 7 audio, 6 touch, 8 mission and 10 trench/development-mode tests). The v0.4 approach-completion test now checks the intentional transition into the trench. New tests include normal obstacle-course completion, shield damage, joystick input and boundaries, target alignment, charge use, timeout, test-mode assistance and normal restart. Audio tests use a mock AudioContext.
-
-Embedded Chromium checks passed at 1280 × 900, 390 × 844 and 844 × 390. The harness simulated the query flag and drove animation frames deterministically. It checked that normal mode hides the toolbar, that the test stage starts and enables input, and on desktop exercised steering, the final target, destruction, debrief and normal restart. The checks did not use the deployed site or physical mobile devices. Ian reached the station twice in v0.4; manual acceptance of v0.5, sound quality and Windows regression testing remain outstanding.
+**133/133 automated tests passed** for v1.0: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. Tests retain the internal `startTest()` engine fixture to initialise individual stages; the public browser interface always starts a normal mission, and the former development query parameter no longer activates practice mode. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.
 
 ## Credits
 
-Designed and developed by Ian Bond with AI-assisted development (2026). Independent retro arcade project. No film artwork or recorded film audio is included. See [ROADMAP.md](ROADMAP.md) for planned features.
+Original concept, gameplay design, development direction and play testing by Ian Bond, with AI-assisted code implementation, documentation and automated testing (2026). Independent retro arcade project. No film artwork or recorded film audio is included. See [ROADMAP.md](ROADMAP.md) for the development history and [CHANGELOG.md](CHANGELOG.md) for release changes.
