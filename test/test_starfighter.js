@@ -9,12 +9,20 @@ function target(s,x=R.width/2,y=R.height/2){Object.assign(s.enemy,{x,y,vx:0,vy:0
 function hit(s){target(s);s.cooldown=0;s.heat=0;s.overheated=false;advance(s,{fire:true},1/60);}
 function incoming(s){s.incoming={world:s.camera[2].slice(),remaining:1/60};advance(s,{},1/60);}
 test('ready state is inert until launch; launch initialises combat',()=>{const s=createGame(()=>.5);advance(s,{fire:true},10);assert.equal(s.elapsed,0);start(s);assert.equal(s.phase,'combat');assert.ok(s.enemy);assert.equal(s.energy,100);assert.equal(s.shields,100);assert.equal(s.heat,0);});
-test('right yaw and up pitch turn the world opposite to steering',()=>{
+test('right yaw moves the external scene left',()=>{
     const s=setup();target(s,600,225);advance(s,{right:true},.2);
     near(s.camera[2][0],Math.sin(R.turnRate*.2));near(s.camera[2][1],0);
     assert.ok(E.screen(s,E.enemyWorld(s))[0]<600);
-    const t=setup();target(t,480,130);advance(t,{up:true},.2);
-    near(t.camera[2][1],-Math.sin(R.turnRate*.2));assert.ok(E.screen(t,E.enemyWorld(t))[1]>130);
+});
+test('forward stick pitches nose down and moves scene up; back stick reverses',()=>{
+    const s=setup();target(s);advance(s,{up:true},.2);
+    near(s.camera[2][1],Math.sin(R.turnRate*.2));
+    assert.ok(E.screen(s,E.enemyWorld(s))[1]<R.height/2);
+    advance(s,{down:true},.2);near(s.camera[2][1],0);
+    near(E.screen(s,E.enemyWorld(s))[1],R.height/2);
+    advance(s,{down:true},.2);
+    near(s.camera[2][1],-Math.sin(R.turnRate*.2));
+    assert.ok(E.screen(s,E.enemyWorld(s))[1]>R.height/2);
 });
 test('diagonal turn rate is normalised',()=>{const s=setup();advance(s,{right:true,up:true},.2);near(Math.acos(s.camera[2][2]),R.turnRate*.2,1e-5);});
 test('opposite inputs cancel; yaw can turn through a full revolution',()=>{

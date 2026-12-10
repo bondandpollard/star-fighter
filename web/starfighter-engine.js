@@ -1,4 +1,4 @@
-/* Starfighter: Operation Eclipse — v0.3 orientation-controlled arcade combat engine.
+/* Starfighter: Operation Eclipse — v0.3.1 orientation-controlled arcade combat engine.
  * Patrol coordinates use logical screen units; camera angles use radians.
  * All rates use seconds.
  * Camera and target geometry use the pure graphics mathematics module. */
@@ -77,7 +77,8 @@
         s.energy = Math.max(0,100*(1-s.elapsed/R.fuelSeconds));
         if (s.energy <= 1e-9) { s.energy=0; finish(s,'lost','Fuel exhausted'); return; }
         const dx=Number(!!input.right)-Number(!!input.left);
-        const dy=Number(!!input.up)-Number(!!input.down);
+        // Aircraft stick convention: push forward to pitch the nose down.
+        const dy=Number(!!input.down)-Number(!!input.up);
         const roll=Number(!!input.rollRight)-Number(!!input.rollLeft);
         const norm = dx && dy ? Math.SQRT1_2 : 1;
         if(dx||dy||roll) s.camera=G.turn(s.camera,dx*norm*R.turnRate*dt,

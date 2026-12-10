@@ -4,7 +4,7 @@ A retro-inspired arcade space combat game by Ian Bond, developed with AI-assiste
 
 **Dedicated to Alan and Pamela Bond**, who gave Ian an Acorn Electron for Christmas in 1983 and inspired his lifelong interest in computing.
 
-## Current release: v0.3 — Player-controlled flight
+## Current release: v0.3.1 — Player-controlled flight
 
 This release retains the v0.2 cockpit and ten-enemy combat exercise, but fixes the targeting sight at the centre and allows the player to turn the spacecraft in three dimensions. Stars, enemy models, bearing indications and incoming-fire warnings respond to the player's orientation. This is not yet the full Operation Eclipse mission. The original Star Wars restoration remains unchanged in its own repository.
 
@@ -16,12 +16,16 @@ Extract the complete repository or clone it once published. Open `web/index.html
 
 | Action | Keyboard | Touch screen |
 | --- | --- | --- |
-| Yaw left/right, pitch up/down | Arrow keys or WASD | Eight-direction pad |
+| Yaw left/right | Left/Right or A/D | Left/right pad |
+| Pitch nose down (stick forward) | Up or W | Up arrow |
+| Pitch nose up (stick back) | Down or S | Down arrow |
 | Roll left/right | Q / E | Not assigned on touch screens |
 | Fire lasers | Hold Space | Hold FIRE |
 | Pause/resume | P or Pause button | Pause button |
 | Mute/unmute | Sound button | Sound button |
 | Start again | Restart / Fly again | Restart / Fly again |
+
+The vertical controls follow aircraft joystick convention: pushing forward pitches the nose down and moves the external scene upwards; pulling back pitches the nose up and moves the scene downwards. This applies to diagonal touch and keyboard input as well. To follow a target above the sight, pull back; to follow one below, push forward.
 
 The game pauses automatically when the browser loses focus. On mobile, steering and firing may be held simultaneously; landscape places them on opposite sides of the cockpit. Sound starts after user interaction.
 
@@ -63,7 +67,7 @@ From the repository root:
 node --test test/*.js
 ```
 
-v0.3 automated results: **50/50 passed** (24 combat, 15 graphics mathematics, 5 audio, 6 touch). Steering and evasion tests were revised for the fixed sight and three-axis orientation; other combat rules are preserved. Tests include inverse camera transforms, 10,000 successive turns, full yaw revolution, roll, rear target rejection and reacquisition, and angular attack evasion. Audio tests use a mock AudioContext. Embedded Chromium smoke tests passed at 1280 × 900 desktop, 390 × 844 portrait and 844 × 390 landscape, including keyboard yaw and roll, simultaneous touch steering and firing, pointer release, changing canvas frames, live laser gauge and pause/resume. Direct local-file navigation was blocked by the browser environment, so these checks used an embedded copy of the actual application source. Physical mobile acceptance and a complete manual v0.3 mission play-through remain outstanding. The original author completed the v0.1 combat mission and approved the v0.2 visual redesign.
+v0.3.1 automated results: **51/51 passed** (25 combat, 15 graphics mathematics, 5 audio, 6 touch). The v0.3.1 correction reverses pitch input at the engine boundary and tests both directions, including return to the original heading. Yaw, roll and all combat rules remain unchanged. Steering and evasion tests were revised for the fixed sight and three-axis orientation; other combat rules are preserved. Tests include inverse camera transforms, 10,000 successive turns, full yaw revolution, roll, rear target rejection and reacquisition, and angular attack evasion. Audio tests use a mock AudioContext. Earlier v0.3 embedded Chromium smoke tests passed at 1280 × 900 desktop, 390 × 844 portrait and 844 × 390 landscape, including keyboard yaw and roll, simultaneous touch steering and firing, pointer release, changing canvas frames, live laser gauge and pause/resume. Direct local-file navigation was blocked by the browser environment, so these checks used an embedded copy of the actual application source. Ian approved the v0.3 flight concept and identified the reversed pitch convention. Browser acceptance of the corrected v0.3.1 controls, physical mobile acceptance and a complete manual mission play-through remain outstanding. The original author completed the v0.1 combat mission and approved the v0.2 visual redesign.
 
 ## Credits
 

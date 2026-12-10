@@ -7,6 +7,7 @@ Develop incrementally: design, implement, test, review and accept each milestone
 | 0.1 | Modern retro cockpit, functional L/S/E instruments, ten-enemy combat, scoring, audio and mobile controls | Playable combat mission accepted by Ian; other checks outstanding |
 | 0.2 | Enlarged cockpit view, compact L/S/E instruments, perspective starfield, rotating 3D interceptor and revised explosions; combat rules unchanged | Visual design accepted by Ian; complete mission/mobile checks outstanding |
 | 0.3 | Fixed sight, player-controlled pitch/yaw/roll, world-relative starfield and target bearing | Implemented; acceptance testing outstanding |
+| 0.3.1 | Aircraft-style pitch input (forward = nose down) | Implemented; acceptance testing outstanding |
 | 0.4 | Launch/departure, hyperspace and station approach | Planned |
 | 0.5 | Interactive fictional trench run, avoid obstacles, align with the game target and launch the mission projectile | Planned |
 | 0.6 | Return sequence, rotating fictional station and interactive docking | Planned |
@@ -44,4 +45,11 @@ Version labels and balancing values are provisional. Future ideas include fuel s
 - [ ] Confirm fixed sight, pitch/yaw and roll; find an offscreen target using bearing cues.
 - [ ] Complete the ten-enemy mission; check evasion, heat, fuel and difficulty.
 - [ ] Check physical mobile steering and simultaneous firing.
-- [ ] Commit accepted v0.3 before implementing launch and hyperspace.
+- [ ] Commit accepted v0.3.1 before implementing launch and hyperspace.
+
+## v0.3.1 pitch correction
+
+- [x] Reverse pitch at the common input boundary; preserve yaw, roll and flight mathematics.
+- [x] Update flight manual and README for keyboard and touch controls.
+- [x] All 51 automated tests pass in development.
+- [ ] Confirm forward/back stick behaviour in browser on desktop and touch.
