@@ -25,7 +25,7 @@ Future balancing adjustments are outside the v1.0 scope. Future ideas include fu
 ## Post-release directory refactoring
 
 - [x] Consolidate production JavaScript in `web/js/` and CSS in `web/css/`; retain `web/index.html`.
-- [x] Move automated tests to `tests/` and update dependencies and documentation.
+- [x] Retain automated tests in `test/` and update dependencies and documentation to reflect the relocated web assets.
 - [x] All 133 regression tests pass before and after refactoring.
 - [ ] Repeat Windows browser acceptance testing and verify the published GitHub Pages application.
 

@@ -110,22 +110,22 @@ web/js/starfighter-engine.js        Combat state, camera, timing and rules
 web/js/starfighter-audio.js         Synthesised audio effects
 web/js/starfighter-scenes.js        Procedural launch and station approach artwork
 web/js/starfighter.js               Canvas rendering, live SVG gauges and input
-tests/test_starfighter.js           Combat engine regression tests
-tests/test_starfighter_audio.js     Audio regression tests
-tests/test_touch_controls.js        Shared pointer regression tests
-tests/test_graphics_3d.js           Graphics mathematics regression tests
-tests/test_mission.js               Mission sequencing and state regression tests
-tests/test_trench.js                Trench flight, obstacles, missile animation state and development mode tests
-tests/test_return.js                Escape, return combat, station approach and resource continuity tests
-tests/test_eclipse.js               Eclipse practice entry, climb controls, failure and reset tests
-tests/test_docking.js               Docking geometry, flight controls, retries, landing and restart tests
-tests/test_flight_dynamics.js       Thrust, braking, steering response and transition tests
-tests/test_balance.js               Difficulty profiles, damage, endurance and restart tests
-tests/test_visual_refinements.js    Enemy mesh geometry and continuous climb tests
+test/test_starfighter.js           Combat engine regression tests
+test/test_starfighter_audio.js     Audio regression tests
+test/test_touch_controls.js        Shared pointer regression tests
+test/test_graphics_3d.js           Graphics mathematics regression tests
+test/test_mission.js               Mission sequencing and state regression tests
+test/test_trench.js                Trench flight, obstacles, missile animation state and development mode tests
+test/test_return.js                Escape, return combat, station approach and resource continuity tests
+test/test_eclipse.js               Eclipse practice entry, climb controls, failure and reset tests
+test/test_docking.js               Docking geometry, flight controls, retries, landing and restart tests
+test/test_flight_dynamics.js       Thrust, braking, steering response and transition tests
+test/test_balance.js               Difficulty profiles, damage, endurance and restart tests
+test/test_visual_refinements.js    Enemy mesh geometry and continuous climb tests
 README.md                     User and developer documentation
 ROADMAP.md                    Development milestones
 CHANGELOG.md                  Release history
-tests/test_release.js               Public entry-point regression checks
+test/test_release.js               Public entry-point regression checks
 ```
 
 ## Testing
@@ -133,7 +133,7 @@ tests/test_release.js               Public entry-point regression checks
 From the repository root:
 
 ```sh
-node --test tests/*.js
+node --test test/*.js
 ```
 
 **133/133 automated tests passed** for v1.0, both before and after the directory refactoring: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. Tests retain the internal `startTest()` engine fixture to initialise individual stages; the public browser interface always starts a normal mission, and the former development query parameter no longer activates practice mode. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.

@@ -3,7 +3,7 @@
 ## Unreleased — directory refactoring
 
 - Move all browser JavaScript into `web/js/` and the stylesheet into `web/css/`; keep `web/index.html` unchanged as the entry point.
-- Rename `test/` to `tests/` and update HTML, module, regression test and documentation references.
+- Retain `test/` for automated regression tests and update HTML, module, regression test and documentation references to the relocated web assets.
 - No gameplay changes; all 133 regression tests pass before and after the refactoring.
 
 ## 1.0.0 — 2026-12-10
