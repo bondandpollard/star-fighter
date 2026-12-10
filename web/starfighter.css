@@ -55,3 +55,5 @@
 @media (orientation:portrait) and (max-width:650px){
     .instrument .dial{max-width:92px}
 }
+
+.test-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;margin:0 0 8px;border:1px solid #8e6636;background:#342819;color:#ffd079;font-size:12px}.test-controls[hidden]{display:none}.test-controls select{background:#111c25;color:#e6f6fa;padding:6px;border:1px solid #6e8790}.test-controls strong{letter-spacing:.06em}.test-controls span{font-size:11px}

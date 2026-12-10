@@ -7,10 +7,11 @@ Develop incrementally: design, implement, test, review and accept each milestone
 | 0.1 | Modern retro cockpit, functional L/S/E instruments, ten-enemy combat, scoring, audio and mobile controls | Playable combat mission accepted by Ian; other checks outstanding |
 | 0.2 | Enlarged cockpit view, compact L/S/E instruments, perspective starfield, rotating 3D interceptor and revised explosions; combat rules unchanged | Visual design accepted by Ian; complete mission/mobile checks outstanding |
 | 0.3 | Fixed sight, player-controlled pitch/yaw/roll, world-relative starfield and target bearing | Implemented; acceptance testing outstanding |
-| 0.3.1 | Aircraft-style pitch input (forward = nose down) | Implemented; acceptance testing outstanding |
-| 0.4 | Launch/departure, hyperspace and station approach | Planned |
-| 0.5 | Interactive fictional trench run, avoid obstacles, align with the game target and launch the mission projectile | Planned |
-| 0.6 | Return sequence, rotating fictional station and interactive docking | Planned |
+| 0.3.1 | Aircraft-style pitch input (forward = nose down) | Pitch correction accepted by Ian |
+| 0.4 | Launch/departure, hyperspace and station approach | Ian reached the station twice; 60 tests passed in development |
+| 0.5 | Interactive fictional trench run, gates, arcade target, destruction animation and temporary test-stage selection | Implemented; 71 tests pass; manual acceptance outstanding |
+| 0.6 | Return journey and final interception | Planned |
+| 0.7 | Rotating friendly station and interactive docking | Planned |
 | 1.0 | Integrated mission, gameplay balancing, regression and desktop/mobile acceptance | Planned |
 
 Version labels and balancing values are provisional. Future ideas include fuel scooping, additional missions, spacecraft variants and expanded flight mechanics. A separate wireframe-3d learning repository will explore the graphics mathematics from first principles; avoid introducing an unnecessary graphics framework into this game.
@@ -52,4 +53,26 @@ Version labels and balancing values are provisional. Future ideas include fuel s
 - [x] Reverse pitch at the common input boundary; preserve yaw, roll and flight mathematics.
 - [x] Update flight manual and README for keyboard and touch controls.
 - [x] All 51 automated tests pass in development.
-- [ ] Confirm forward/back stick behaviour in browser on desktop and touch.
+- [x] Desktop pitch correction accepted by Ian.
+- [ ] Confirm physical touch pitch behaviour.
+
+## v0.4 acceptance checklist
+
+- [x] All 51 previous tests pass; 9 new tests pass (60 total).
+- [x] Embedded Chromium desktop and mobile smoke tests pass, with deterministic frame stepping and a controlled final-enemy fixture on desktop.
+- [ ] Repeat tests on Windows.
+- [x] Ian reached the enemy station twice in v0.4.
+- [ ] Assess travel timings, graphics and new launch/station sounds.
+- [ ] Verify physical mobile gameplay, pause, sound and restart.
+- [ ] Commit accepted v0.4 before implementing interactive trench gameplay.
+
+## v0.5 acceptance checklist
+
+- [x] All 71 automated tests pass in development, including the normal trench sequence and development mode.
+- [x] Embedded Chromium desktop and mobile layout checks pass; desktop test-mode trench completion and restart exercised.
+- [ ] Repeat tests on Windows.
+- [ ] Open `web/index.html?test=1` and use stage selection to practise the trench.
+- [ ] Complete the trench in normal gameplay; assess gate visibility, steering, timing, charge behaviour and sound.
+- [ ] Check touch controls on a physical phone.
+- [ ] Commit accepted v0.5 before adding the return journey.
+- [ ] Remove the temporary test mode before v1.0 publication.

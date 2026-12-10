@@ -7,6 +7,9 @@
     const touch=bindTouchControls($('touch'));
     const keys=new Set(), keyMap={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',KeyQ:'rollLeft',KeyE:'rollRight',Space:'fire'};
     let paused=false, last=0, effects=[];
+    const development=new URLSearchParams(location.search).get('test')==='1';
+    $('test-controls').hidden=!development;
+    const steerable=()=>s.phase==='combat'||s.phase==='trench';
     const W=R.width,H=R.height, C='#71e6ef', dim='#3c7783';
     // Visual randomness is independent of the simulation random source.
     let seed=1986;
@@ -27,9 +30,14 @@
             const [x,y]=p, z=v[2], radius=Math.min(2.5, .6+16/z);
             ctx.globalAlpha=star.brightness*Math.min(1,z/8);
             const dx=(x-W/2)*.25/z,dy=(y-H/2)*.25/z;
-            if(z<24)path([[x-dx,y-dy],[x,y]],'#d6e9f9',null,radius);
+            if(s.phase==='hyperspace'){
+                const intensity=Math.sin(Math.PI*E.progress(s));
+                const trail=.04+.62*intensity;
+                path([[x-(x-W/2)*trail,y-(y-H/2)*trail],[x,y]],'#b6edff',null,Math.max(1,radius));
+            }else if(z<24)path([[x-dx,y-dy],[x,y]],'#d6e9f9',null,radius);
             else{ctx.fillStyle='#d6e9f9';ctx.fillRect(x,y,radius,radius);}
         }ctx.globalAlpha=1;
+        StarfighterScenes.draw(ctx,W,H,s.mission?s.phase:'',E.progress(s),s);
         // Canopy rails: decorative structure, not fabricated instruments.
         for(const mirror of [false,true]){
             ctx.save();if(mirror){ctx.translate(W,0);ctx.scale(-1,1);}
@@ -42,8 +50,8 @@
         }
         path([[145,12],[210,12],[233,27],[727,27],[750,12],[815,12]],dim,null,1);
         path([[117,438],[200,438],[226,423],[734,423],[760,438],[843,438]],dim,null,1);
-        label('OPTICAL COMBAT DISPLAY',480,19,'#75a4b1',10,'center');
-        label('STEER / TRACK / FIRE',480,440,'#75a4b1',10,'center');
+        label(steerable()?'OPTICAL COMBAT DISPLAY':'FLIGHT NAVIGATION DISPLAY',480,19,'#75a4b1',10,'center');
+        label(steerable()?'STEER / TRACK / FIRE':'AUTOMATIC FLIGHT SEQUENCE',480,440,'#75a4b1',10,'center');
         // Angular bearing display: centre = ahead, outer rim = astern.
         const rx=861,ry=49,rr=25;ctx.fillStyle='#071923c9';ctx.beginPath();ctx.arc(rx,ry,rr+6,0,7);ctx.fill();
         for(const r of [8,17,25])circle(rx,ry,r,dim);path([[rx-rr,ry],[rx+rr,ry]],dim);path([[rx,ry-rr],[rx,ry+rr]],dim);
@@ -97,11 +105,11 @@
     }
     function brackets(x,y,w,h,col,len){for(const a of [-1,1])for(const b of [-1,1])path([[x+a*(w-len),y+b*h],[x+a*w,y+b*h],[x+a*w,y+b*(h-len)]],col,null,1.5);}
     function sight(){
-        const x=W/2,y=H/2,col=E.locked(s)?'#ff777b':C;
+        const x=W/2,y=H/2,col=(s.phase==='trench'?E.targetAligned(s):E.locked(s))?'#ff777b':C;
         ctx.setLineDash([7,5]);circle(x,y,22,col,1.3);ctx.setLineDash([]);
         for(const a of [-1,1]){path([[x+a*30,y],[x+a*13,y]],col,null,1.5);path([[x,y+a*30],[x,y+a*13]],col,null,1.5);}
         circle(x,y,2,col,1.3);
-        if(E.locked(s)) label('FIRE',x,y+42,col,11,'center');
+        if(s.phase==='trench'?E.targetAligned(s):E.locked(s)) label('FIRE',x,y+42,col,11,'center');
     }
     function drawEffects(){
         // Keep the warning anchored to the original threatened heading.
@@ -110,7 +118,7 @@
             const [x,y]=p;ctx.setLineDash([5,4]);circle(x,y,R.evadeRadius,'#f75d65',2);ctx.setLineDash([]);brackets(x,y,13,13,'#ff6267',6);label('EVADE',x,y+R.evadeRadius+13,'#ff8588',12,'center');
         }}
         for(const f of effects){ctx.globalAlpha=Math.max(0,f.life/f.total);
-            if(f.type==='player-laser'){
+            if(f.type==='player-laser'||f.type==='trench-shot'){
                 // Very short arcade muzzle flash aligned with the fixed sight.
                 for(const x of [170,W-170]){path([[x,H-15],[W/2,H/2]],'#83fff2',null,3);path([[x,H-15],[W/2,H/2]],'#f1fffc',null,1);}
             }else if(f.type==='enemy-laser'){
@@ -158,8 +166,28 @@
     }
     const gauges=[dial('laser-dial','laser'),dial('shield-dial','shield'),dial('energy-dial','energy')];
     function panel(id,status,message,level){$(id).classList.toggle('caution',level===1);$(id).classList.toggle('danger',level===2);$(status).textContent=message;}
+    const stages={
+        ready:['MISSION BRIEFING','AWAITING LAUNCH','SYSTEMS READY'],
+        launch:['01 / LAUNCH','CLEAR THE BAY','LAUNCH AUTHORISED'],
+        departure:['02 / DEPARTURE','LEAVE THE STATION','DEPARTURE — AUTOPILOT'],
+        hyperspace:['03 / HYPERSPACE','TRANSIT TO SECTOR','HYPERSPACE ENGAGED'],
+        combat:['04 / COMBAT','ELIMINATE HOSTILES','COMBAT SYSTEMS ACTIVE'],
+        approach:['05 / APPROACH','ENEMY STATION DETECTED','APPROACH — AUTOPILOT'],
+        trench:['06 / TRENCH','NAVIGATE GATES / ALIGN NODE','MANUAL FLIGHT'],
+        explosion:['07 / ESCAPE','STATION DESTROYED','OBJECTIVE COMPLETE'],
+        complete:['DEBRIEF','TRENCH COMPLETE','OBJECTIVE COMPLETE'],
+        lost:['DEBRIEF','MISSION FAILED','SIGNAL LOST']
+    };
     function render(){
-        cockpit();if(s.enemy)fighter(s.enemy);if(s.phase==='combat')sight();drawEffects();
+        cockpit();if(s.enemy)fighter(s.enemy);if(steerable())sight();drawEffects();
+        const stage=stages[s.phase];
+        if(E.active(s)&&!steerable()){
+            label(stage[2],W/2,H-58,C,17,'center');
+            const progress=E.progress(s);ctx.fillStyle='#183843';ctx.fillRect(W/2-90,H-46,180,4);
+            ctx.fillStyle=C;ctx.fillRect(W/2-90,H-46,180*progress,4);
+        }
+        $('mission-phase').textContent=(s.testMode?'TEST / ':'')+stage[0];$('mission-objective').textContent=stage[1];
+        $('kills').hidden=s.phase!=='combat';
         gauges[0](s.heat);gauges[1](s.shields);gauges[2](s.energy);
         panel('laser-panel','laser-status',s.overheated?'COOLING / LOCKED':s.heat>=75?'HEAT WARNING':'READY',s.overheated?2:s.heat>=75?1:0);
         panel('shield-panel','shield-status',s.shields===0?'SHIELDS OFFLINE':s.shields<=20?'CRITICAL':'ACTIVE',s.shields<=20?2:s.shields<=40?1:0);
@@ -168,22 +196,22 @@
         const sec=Math.floor(s.elapsed);$('elapsed').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
         const warn=s.incoming?'INCOMING FIRE — EVADE':s.overheated?'LASER OVERHEATED':s.shields===0?'SHIELDS OFFLINE':s.energy<=20?'LOW FUEL':'';
         $('warning').hidden=!warn||paused||s.phase!=='combat';$('warning').textContent=warn;
-        $('status').textContent=paused?'FLIGHT PAUSED':s.phase==='combat'?(E.locked(s)?'TARGET LOCKED':'COMBAT SYSTEMS ACTIVE'):s.phase==='complete'?'OBJECTIVE COMPLETE':s.phase==='lost'?'SIGNAL LOST':'SYSTEMS READY';
+        $('status').textContent=paused?'FLIGHT PAUSED':s.phase==='combat'&&E.locked(s)?'TARGET LOCKED':stage[2];
     }
     function clear(){keys.clear();touch.clear();}
-    function controls(){const active=s.phase==='combat'&&!paused;touch.setEnabled(active);$('pause').disabled=s.phase!=='combat';$('pause').textContent=paused?'Resume':'Pause';$('restart').disabled=s.phase==='ready';}
+    function controls(){const active=steerable()&&!paused;touch.setEnabled(active);$('pause').disabled=!E.active(s);$('pause').textContent=paused?'Resume':'Pause';$('restart').disabled=s.phase==='ready';}
     function overlay(title,text,button,label){$('overlay').hidden=false;$('overlay-title').textContent=title;$('overlay-text').textContent=text;$('start').textContent=button;$('overlay-label').textContent=label;}
-    function begin(){clear();audio.stop();audio.unlock();E.start(s);paused=false;effects=[];stars=G.createFlightStars(1600,random);last=0;$('overlay').hidden=true;controls();render();}
-    function togglePause(){if(s.phase!=='combat')return;paused=!paused;clear();audio.stop();last=0;if(paused)overlay('Flight paused','Simulation, fuel consumption and laser cooling are paused.','Resume','SYSTEM HOLD');else{$('overlay').hidden=true;audio.unlock();}controls();render();}
-    function events(){for(const ev of E.drainEvents(s)){audio.play(ev.type);const duration={'player-laser':.1,'enemy-laser':.2,'enemy-hit':.18,'enemy-destroyed':.65,'shield-hit':.3}[ev.type];if(duration)effects.push({...ev,life:duration,total:duration});if(ev.type==='game-over'||ev.type==='mission-complete'){clear();controls();const accuracy=s.shots?Math.round(s.hits/s.shots*100):0;overlay(s.phase==='complete'?'Combat objective complete':'Mission failed',`${s.reason}. Score ${s.score} · ${s.kills}/10 destroyed · ${accuracy}% accuracy · ${Math.round(s.energy)}% fuel remaining.`, 'Fly again','MISSION DEBRIEF');}}}
-    function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!paused){if(s.phase==='combat'){const input={};for(const a of Object.values(keyMap))input[a]=[...keys].some(code=>keyMap[code]===a)||touch.has(a);const before=s.elapsed;E.advance(s,input,dt);G.advanceFlightStars(stars,s.camera,s.elapsed-before,random);events();}effects=effects.filter(f=>(f.life-=dt)>0);}render();requestAnimationFrame(frame);}
-    window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(e.code==='KeyP'&&!e.repeat){e.preventDefault();togglePause();return;}if(s.phase==='combat'&&!paused&&keyMap[e.code]){e.preventDefault();keys.add(e.code);}});
+    function begin(testStage){clear();audio.stop();audio.unlock();if(typeof testStage==='string'&&development)E.startTest(s,testStage);else E.startMission(s);paused=false;effects=[];stars=G.createFlightStars(1600,random);last=0;$('overlay').hidden=true;events();controls();render();}
+    function togglePause(){if(!E.active(s))return;paused=!paused;clear();audio.stop();last=0;if(paused)overlay('Flight paused','Simulation, fuel consumption and laser cooling are paused.','Resume','SYSTEM HOLD');else{$('overlay').hidden=true;audio.unlock();}controls();render();}
+    function events(){for(const ev of E.drainEvents(s)){audio.play(ev.type);if(ev.type==='phase-changed'){clear();controls();}const duration={'player-laser':.1,'enemy-laser':.2,'enemy-hit':.18,'enemy-destroyed':.65,'shield-hit':.3,'trench-shot':.25}[ev.type];if(duration)effects.push({...ev,life:duration,total:duration});if(ev.type==='game-over'||ev.type==='mission-complete'){clear();controls();const accuracy=s.shots?Math.round(s.hits/s.shots*100):0;overlay(s.phase==='complete'?'Trench complete':'Mission failed',`${s.testMode?'TEST RUN — ':''}${s.reason}. ${s.phase==='complete'?'Return journey planned for v0.6. ':''}Score ${s.score} · ${s.kills}/10 destroyed · ${accuracy}% accuracy · ${Math.round(s.energy)}% fuel remaining.`, 'Fly again','MISSION DEBRIEF');}}}
+    function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!paused){if(E.active(s)){const input={};for(const a of Object.values(keyMap))input[a]=[...keys].some(code=>keyMap[code]===a)||touch.has(a);const before=s.elapsed,phase=s.phase;E.advance(s,input,dt);const speed=phase==='hyperspace'?1+12*Math.sin(Math.PI*E.progress(s)):1;G.advanceFlightStars(stars,s.camera,(s.elapsed-before)*speed,random);events();}effects=effects.filter(f=>(f.life-=dt)>0);}render();requestAnimationFrame(frame);}
+    window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(e.code==='KeyP'&&!e.repeat){e.preventDefault();togglePause();return;}if(steerable()&&!paused&&keyMap[e.code]){e.preventDefault();keys.add(e.code);}});
     // Maintain a separate key state per physical key, including alternate bindings.
     // (Releasing one binding must not cancel a still-held alternate.)
     window.addEventListener('keyup',e=>{if(keyMap[e.code])keys.delete(e.code);});
-    $('start').addEventListener('click',()=>paused?togglePause():begin());$('restart').addEventListener('click',begin);$('pause').addEventListener('click',togglePause);
+    $('start').addEventListener('click',()=>paused?togglePause():begin());$('restart').addEventListener('click',()=>begin());$('test-start').addEventListener('click',()=>begin($('test-stage').value));$('pause').addEventListener('click',togglePause);
     $('sound').addEventListener('click',()=>{audio.setEnabled(!audio.enabled);if(audio.enabled)audio.unlock();$('sound').textContent='Sound: '+(audio.enabled?'On':'Off');$('sound').setAttribute('aria-pressed',String(audio.enabled));});
-    function focusLost(){clear();if(s.phase==='combat'&&!paused)togglePause();}
+    function focusLost(){clear();if(E.active(s)&&!paused)togglePause();}
     window.addEventListener('blur',focusLost);document.addEventListener('visibilitychange',()=>{if(document.hidden)focusLost();});
     controls();render();requestAnimationFrame(frame);
 })();

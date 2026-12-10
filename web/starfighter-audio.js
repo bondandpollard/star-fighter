@@ -2,6 +2,14 @@
 (function (root) {
     'use strict';
     const effects = {
+        'trench-entry': [{type:'triangle',from:250,to:700,duration:.4,volume:.06}],
+        'gate-cleared': [{type:'sine',from:700,to:950,duration:.12,volume:.05}],
+        'trench-shot': [{type:'triangle',from:180,to:820,duration:.25,volume:.08}],
+        'trench-missed': [{type:'triangle',from:380,to:120,duration:.2,volume:.06}],
+        'launch': [{noise:true, from:120, to:650, duration:1.5, volume:0.11},
+                   {type:'triangle', from:45, to:150, duration:1.4, volume:0.075}],
+        'station-detected': [{type:'sine', from:540, to:540, duration:0.15, volume:0.06},
+                             {type:'sine', from:720, to:720, duration:0.2, delay:0.18, volume:0.05}],
         'enemy-hit': [{type:'triangle', from:220, to:85, duration:0.08, volume:0.07}],
         'incoming-fire': [{type:'sine', from:840, to:840, duration:0.12, volume:0.05}],
         'shield-hit': [{noise:true, from:600, to:110, duration:0.24, volume:0.13}],
