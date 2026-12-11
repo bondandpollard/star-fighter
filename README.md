@@ -2,6 +2,16 @@
 
 A retro-inspired arcade space combat game by Ian Bond, developed with AI-assisted software engineering. Based on the ideas behind his [1986 Acorn Electron Star Wars game](https://github.com/bondandpollard/star-wars), but developed independently as a new game with a modern, interactive cockpit.
 
+## Licence
+
+Copyright (c) 2026 Bond & Pollard Ltd.
+
+Released under the MIT Licence. See [LICENSE](LICENSE) for details.
+
+## Credits
+
+Original concept, gameplay design, development direction and play testing by Ian Bond, with AI-assisted code implementation, documentation and automated testing (2026). Independent retro arcade project. No film artwork or recorded film audio is included. See [ROADMAP.md](ROADMAP.md) for the development history and [CHANGELOG.md](CHANGELOG.md) for release changes.
+
 ## Play Online
 
 **[Play Starfighter: Operation Eclipse](https://bondandpollard.github.io/star-fighter/web/)**
@@ -147,7 +157,3 @@ node --test test/*.js
 ```
 
 **133/133 automated tests passed** for v1.0, both before and after the directory refactoring: the 131 gameplay, geometry, audio and input regression cases from v0.9.1 plus two release-entry checks. The post-release developer-mode update restores explicit `?test=1` practice access using the existing `startTest()` engine fixture. Normal launch and restart remain unchanged. The updated regression suite has 134 tests. This is a client-side game, not a tamper-resistant competitive scoring system. Audio tests use a mock AudioContext. Embedded Chromium smoke checks passed at 1280 × 900, 390 × 844 and 844 × 390 for launch, difficulty selection, pause/resume, restart and layout. Direct local-file navigation was blocked in the development environment. Windows local-file play, a complete uninterrupted human-played mission, physical touch and actual audio playback have not been independently verified.
-
-## Credits
-
-Original concept, gameplay design, development direction and play testing by Ian Bond, with AI-assisted code implementation, documentation and automated testing (2026). Independent retro arcade project. No film artwork or recorded film audio is included. See [ROADMAP.md](ROADMAP.md) for the development history and [CHANGELOG.md](CHANGELOG.md) for release changes.
