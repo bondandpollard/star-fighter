@@ -205,4 +205,4 @@ The flight model is intentionally arcade-based. Actual speed drives trench progr
 - [x] 133 regression tests passed; embedded Chromium desktop and both emulated mobile layouts passed release smoke checks.
 - [ ] Windows regression and local-file verification on Ian’s machine, complete manual mission, physical mobile and actual audio acceptance (not independently confirmed).
 - [ ] Confirm software licence and commit/tag the release.
-- [ ] Publish repository and enable GitHub Pages.
+- [x] Publish repository and enable GitHub Pages.
